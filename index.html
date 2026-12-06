@@ -11,7 +11,6 @@
 <meta name="apple-mobile-web-app-title" content="Atelier405">
 <meta name="theme-color" content="#141414">
 <meta name="robots" content="noindex">
-
 <meta name="description" content="Atelier405, arquitectos em Almancil, Algarve, especialistas em moradias de luxo, construção high-end e museus. Projecto, interiores e acompanhamento de obra, com área de cliente online.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://www.405.pt/#algarve","name":"Atelier405 · Arquitectura e Interiores","description":"Arquitectos no Algarve especialistas em moradias de luxo, construção high-end e museus.","url":"https://www.405.pt","telephone":"+351913264497","foundingDate":"2010","address":{"@type":"PostalAddress","streetAddress":"Rua Sacadura Cabral, 1 EQ A, Edifício Golfe","postalCode":"8135-144","addressLocality":"Almancil","addressRegion":"Algarve","addressCountry":"PT"},"areaServed":["Loulé","Almancil","Faro","Albufeira","Tavira","Olhão","Lagoa","Portimão","Lagos","Algarve"],"knowsAbout":["Moradias de luxo","Construção high-end","Luxury villas Algarve","Arquitectura de museus","Arquitectura","Design de interiores","Museus","Reabilitação","Licenciamento urbanístico"],"sameAs":["https://www.instagram.com/405architects/","https://www.facebook.com/Atelier405/"]},{"@type":"ProfessionalService","@id":"https://www.405.pt/#norte","name":"Atelier405 II · Norte","telephone":"+351913067123","address":{"@type":"PostalAddress","addressLocality":"Guimarães","addressCountry":"PT"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,6 +217,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .an{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:24px}
 .anrep{position:sticky;top:90px}
 .leaflet-control-layers-toggle{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 8l10 5 10-5-10-5Zm-7.5 8.6L2 13l10 5 10-5-2.5-1.4L12 15.4l-7.5-3.8Z' fill='%23141414'/%3E%3C/svg%3E")!important;background-size:24px!important}
+.anhelp{margin:8px 0 0;padding-left:18px;columns:2;column-gap:20px}.anhelp li{break-inside:avoid;margin-bottom:2px}@media(max-width:700px){.anhelp{columns:1}}
 .antools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.antools a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 .anmap{border-radius:12px;overflow:hidden;border:1px solid var(--line);touch-action:manipulation}
 .anmap svg{display:block;width:100%;height:auto;cursor:crosshair}
@@ -1166,7 +1166,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div id="anReal" hidden>
           <div class="antools"><input type="text" id="anQ" placeholder="Procurar morada ou local" style="flex:1 1 240px"><button class="btn ghost" id="anQB">Procurar</button></div>
           <div id="anLmap" style="height:460px;border-radius:12px;border:1px solid var(--line)"></div>
-          <p class="note" style="margin-top:6px">Use o botão de polígono no mapa para desenhar o terreno. Pode mudar o fundo e ligar camadas no canto superior direito.</p>
+          <ul class="note anhelp"><li><b>Polígono:</b> toque em cada canto do terreno e no primeiro ponto para fechar</li><li><b>Rectângulo:</b> arraste de um canto ao oposto</li><li><b>Editar:</b> arraste os vértices para acertar os limites</li><li><b>Mover:</b> arraste o terreno inteiro</li><li><b>Apagar:</b> toque no terreno para o remover</li><li>O ícone no canto superior direito muda o fundo e liga camadas</li></ul>
           <details style="margin-top:6px"><summary class="note">Juntar uma camada WMS (por exemplo o PDM do SNIT ou do geoportal da câmara)</summary>
             <div class="antools" style="margin-top:8px"><input type="text" id="anWu" placeholder="Endereço WMS" style="flex:2 1 260px"><input type="text" id="anWl" placeholder="Nome da camada" style="flex:1 1 140px"><button class="btn ghost" id="anWb">Juntar</button></div></details>
         </div>
@@ -1860,13 +1860,13 @@ function renderAnRep(){const L=AN.loc,P=L.par;if(!AN.poly){$('#anRep').innerHTML
 function renderAnalise(){
  $('#anMun').innerHTML=MUN.map(r=>`<option ${r[0]===AN.loc.mun?'selected':''}>${esc(r[0])}</option>`).join('');
  $('#anLoc').innerHTML=AN_LOC.map(l=>`<option value="${l.id}" ${l===AN.loc?'selected':''}>Exemplo: ${esc(l.name)}</option>`).join('');
- if(!AN.poly&&!AN.draw)AN.poly=AN.loc.poly.map(q=>q.slice());
+ if(!AN.poly&&!AN.draw&&!AN.real)AN.poly=AN.loc.poly.map(q=>q.slice());
  renderAnMap();anDocsRender();renderAnRep();anGeoLink();if(RM.map)rmFromPoly();
  $('#anSrc').innerHTML=AN_SRC.map(([t,d,u])=>`<li><div class="t"><a href="${u}" style="color:var(--ink);font-weight:600">${esc(t)}</a><small>${esc(d)}</small></div><a class="btn ghost" href="${u}" style="text-decoration:none">Abrir</a></li>`).join('');
  const mun=$('#anMun').value;
  $('#anGeo').innerHTML=MUN.map(r=>{const g=AN_GEO[r[0]]||[r[1],'PDM'];return `<li style="${r[0]===mun?'background:var(--accbg);border-radius:8px;padding-left:8px':''}"><div class="t"><b>${esc(r[0])}</b><small><a href="${g[0]}" style="color:var(--acc)">${esc(g[1])}</a> · <a href="${r[1]}" style="color:var(--acc)">${esc(r[2])}</a></small></div></li>`}).join('');
 }
-$('#anLoc').addEventListener('change',e=>{AN.loc=AN_LOC.find(l=>l.id===e.target.value);if(RM.map){RM.o=AN_LL[AN.loc.id];RM.map.setView(RM.o,18)}AN.img=null;SC=5;$('#anImgW').hidden=true;AN.poly=AN.loc.poly.map(q=>q.slice());AN.draw=null;AN.docs={};anFill();$('#anClose').hidden=true;renderAnalise()});
+$('#anLoc').addEventListener('change',e=>{if(AN.real){anOwn();renderAnRep();rmFromPoly();return}AN.loc=AN_LOC.find(l=>l.id===e.target.value);AN.img=null;SC=5;$('#anImgW').hidden=true;AN.poly=AN.loc.poly.map(q=>q.slice());AN.draw=null;AN.docs={};anFill();$('#anClose').hidden=true;renderAnalise()});
 $('#anMun').addEventListener('change',()=>{const m=$('#anMun').value;renderAnalise();$('#anMun').value=m;anGeoLink();
  if(m!==AN.loc.mun)toast(`Na versão real o mapa abre em ${m}. Aqui só há exemplos de ${[...new Set(AN_LOC.map(l=>l.mun))].join(' e ')}`);
  const mun=m;$('#anGeo').querySelectorAll('li').forEach(li=>li.style.background=li.querySelector('b').textContent===mun?'var(--accbg)':'')});
@@ -1898,12 +1898,12 @@ const AN_LL={alm:[37.0817,-8.0306],que:[37.1990,-7.9840],luz:[37.0870,-8.7270]};
 const RM={map:null,parcel:null,mancha:null,o:null};
 const toM=(ll,o)=>[(ll.lng-o[1])*111320*Math.cos(o[0]*Math.PI/180),-(ll.lat-o[0])*110540];
 const toLL=(x,y,o)=>[o[0]-y/110540,o[1]+x/(111320*Math.cos(o[0]*Math.PI/180))];
-function rmFromPoly(){if(!RM.map||!AN.poly)return;if(AN.loc.id!=='own')RM.o=AN_LL[AN.loc.id];RM.o=RM.o||AN_LL.alm;const o=RM.o;
+function rmFromPoly(){if(!RM.map)return;if(!AN.poly){if(RM.parcel){RM.map.removeLayer(RM.parcel);RM.parcel=null}if(RM.mancha){RM.map.removeLayer(RM.mancha);RM.mancha=null}return}if(AN.loc.id!=='own')RM.o=AN_LL[AN.loc.id];RM.o=RM.o||AN_LL.alm;const o=RM.o;
  const back=p=>p.map(([x,y])=>toLL((x-400)/SC,(y-250)/SC,o));
  if(RM.parcel)RM.map.removeLayer(RM.parcel);if(RM.mancha)RM.map.removeLayer(RM.mancha);
  RM.parcel=L.polygon(back(AN.poly),{color:'#1d3bd1',weight:3,fillOpacity:.08}).addTo(RM.map);
  const m=anMancha();if(m.length)RM.mancha=L.polygon(back(m),{color:'#2fbf71',weight:2,dashArray:'6 4',fillOpacity:.35,pmIgnore:true}).addTo(RM.map);
- RM.parcel.on('pm:edit',()=>rmSet(RM.parcel.getLatLngs()[0]));}
+ RM.parcel.on('pm:edit',()=>rmSet(RM.parcel.getLatLngs()[0]));RM.parcel.on('pm:dragend',()=>rmSet(RM.parcel.getLatLngs()[0]));}
 function rmSet(lls){const c=lls.reduce((a,l)=>[a[0]+l.lat/lls.length,a[1]+l.lng/lls.length],[0,0]);RM.o=c;SC=5;
  if(AN.loc.id!=='own')anOwn();AN.img=null;AN.draw=null;AN.poly=lls.map(l=>{const[x,y]=toM(l,c);return[Math.round((400+x*SC)*100)/100,Math.round((250+y*SC)*100)/100]});
  $('#fTot').value=Math.round(Math.abs(pArea(AN.poly))/SC/SC);renderAnMap();renderAnRep();rmFromPoly();
@@ -1923,7 +1923,9 @@ function initReal2(){
  if(L.esri)ov['Áreas protegidas, planos de ordenamento (ICNF)']=L.esri.dynamicMapLayer({url:'https://sigservices.icnf.pt/server/rest/services/BDG/POAP/MapServer',opacity:.6});
  RM.ctl=L.control.layers({'Satélite (Esri)':esri,'Ortofotomapa satélite DGT 2023':dgt,'Mapa de ruas (Esri)':osm},ov,{collapsed:innerWidth<700,position:'topright'}).addTo(m);
  L.control.scale({imperial:false}).addTo(m);
- if(m.pm){m.pm.setLang('pt');m.pm.addControls({position:'topleft',drawMarker:false,drawCircleMarker:false,drawPolyline:false,drawCircle:false,drawText:false,drawRectangle:true,cutPolygon:false,rotateMode:false});
+ AN.real=true;AN.poly=null;anOwn();$('#anArea').textContent='';document.querySelector('.anleg').hidden=true;renderAnRep();$('#anLoc').options[0]&&[...$('#anLoc').options].forEach(o=>o.textContent=o.textContent.replace('Exemplo:','Regras de exemplo:'));
+ if(m.pm){m.pm.setLang('pt_pt');m.pm.setGlobalOptions({pinning:false,snappable:true,allowSelfIntersection:false});m.pm.addControls({position:'topleft',drawMarker:false,drawCircleMarker:false,drawPolyline:false,drawCircle:false,drawText:false,drawRectangle:true,drawPolygon:true,editMode:true,dragMode:true,removalMode:true,cutPolygon:false,rotateMode:false,oneBlock:false});
+  m.on('pm:remove',e=>{if(e.layer===RM.parcel){RM.parcel=null;if(RM.mancha){m.removeLayer(RM.mancha);RM.mancha=null}AN.poly=null;renderAnRep();$('#anArea').textContent='';$('#anHint').textContent='Terreno apagado. Desenhe outro com o botão de polígono.'}});
   m.on('pm:create',e=>{if(RM.parcel)m.removeLayer(RM.parcel);m.removeLayer(e.layer);rmSet(e.layer.getLatLngs()[0])});}
  rmFromPoly();
  $('#anQB').addEventListener('click',rmSearch);$('#anQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();rmSearch()}});
