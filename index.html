@@ -2386,7 +2386,7 @@ function renderBud(){const tipo=$('#bTipo').value,nv=$('#bNiv').value,area=n0($(
 
 /* LOCALIZAÇÃO: mais-valias e tempos de carro (OSRM, sem trânsito). Coordenadas dos pontos: ver fonte de cada um. */
 const POI=[
- {n:'Nobel Algarve British International School · campus de Almancil',t:'esc',c:[37.0870,-8.0310],ap:1},
+ {n:'Nobel Algarve British International School · Almancil (Caminho das Pereiras)',t:'esc',c:[37.0937,-8.0479]},
  {n:'Bright International School · Parque Industrial de Loulé',t:'esc',c:[37.1250,-8.0280],ap:1},
  {n:'Colégio Internacional de Vilamoura (CIV)',t:'esc',c:[37.1159,-8.1449]},
  {n:'Acesso à A22 · nó de Loulé',t:'a22',c:[37.1209,-8.0406]},
@@ -2682,7 +2682,7 @@ renderAll();renderAnalise();initReal();route();window.addEventListener('hashchan
 }
 
 /* Actualização automática da app instalada no iPhone: se o servidor tiver uma versão nova, recarrega. */
-const APPV='2026-12-06-rel1';
+const APPV='2026-12-06-rel2';
 (function(){if(!/^https?:/.test(location.protocol))return;const k='a405_upd';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 </script>
 </body>
