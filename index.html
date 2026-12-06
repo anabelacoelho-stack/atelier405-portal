@@ -218,6 +218,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .anrep{position:sticky;top:90px}
 .leaflet-control-layers-toggle{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 8l10 5 10-5-10-5Zm-7.5 8.6L2 13l10 5 10-5-2.5-1.4L12 15.4l-7.5-3.8Z' fill='%23141414'/%3E%3C/svg%3E")!important;background-size:24px!important}
 .anhelp{margin:8px 0 0;padding-left:18px;columns:2;column-gap:20px}.anhelp li{break-inside:avoid;margin-bottom:2px}@media(max-width:700px){.anhelp{columns:1}}
+.anleg2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:8px}.anleg2 figure{margin:0;font-size:12.5px;color:var(--mute)}.anleg2 img{display:block;max-width:220px;max-height:260px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.zx{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;padding:0 0 0 6px}.ztip{background:rgba(255,255,255,.85);border:0;box-shadow:none;font-weight:700;font-size:12px}
+#pdfHead,#pdfRules{display:none}
+@media print{@page{size:A4;margin:12mm}body *{visibility:hidden}header,footer,.cta{display:none!important}#v-analise,#v-analise *{visibility:visible}#v-analise{position:absolute;left:0;top:0;width:100%}
+ #v-analise h1,#v-analise .lede,#v-analise>.wrap>p.note,#v-analise .antools,#v-analise .anhelp,#v-analise details,#anDrawBar,#v-analise .an>div>.panel:not(:first-child),#v-analise h2:not(.pkeep),#v-analise .cols3,#v-analise .grid2,#v-analise .panel:has(#bRows),#anHint,#anSend,#anPdf,#v-analise .anrep a.btn,.leaflet-control-container .leaflet-top{display:none!important}
+ #v-analise .an{display:block}#v-analise .an>div>.panel:first-child>div:first-of-type,#zList .zx{display:none!important}#anLmap{height:110mm!important;page-break-inside:avoid}.anrep{position:static}#pdfHead,#pdfRules{display:block}#pdfRules{page-break-before:always}.panel{border:0;padding:0;box-shadow:none}}
 .antools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.antools a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 .anmap{border-radius:12px;overflow:hidden;border:1px solid var(--line);touch-action:manipulation}
 .anmap svg{display:block;width:100%;height:auto;cursor:crosshair}
@@ -1165,8 +1171,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
         </div>
         <div id="anReal" hidden>
           <div class="antools"><input type="text" id="anQ" placeholder="Procurar morada ou local" style="flex:1 1 240px"><button class="btn ghost" id="anQB">Procurar</button></div>
-          <div class="antools" id="anDrawBar"><button class="btn acc" id="rmDraw">Desenhar o terreno</button><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir terreno</button><span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
+          <div class="antools" id="anDrawBar"><button class="btn acc" id="rmDraw">Desenhar o terreno</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="zType" aria-label="Tipo de zona" style="min-height:44px"><option>RAN</option><option>REN</option><option>Outra condicionante</option></select><button class="btn ghost" id="zDrawB">Marcar zona</button></span><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir terreno</button><span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
+          <div id="zList" class="antools"></div>
           <div id="anLmap" style="height:460px;border-radius:12px;border:1px solid var(--line)"></div>
+          <div id="anLegend" class="anleg2"></div>
           <ul class="note anhelp"><li><b>Polígono:</b> toque em cada canto do terreno e no primeiro ponto para fechar</li><li><b>Rectângulo:</b> arraste de um canto ao oposto</li><li><b>Editar:</b> arraste os vértices para acertar os limites</li><li><b>Mover:</b> arraste o terreno inteiro</li><li><b>Apagar:</b> toque no terreno para o remover</li><li>O ícone no canto superior direito muda o fundo e liga camadas</li></ul>
           <details style="margin-top:6px"><summary class="note">Juntar uma camada WMS (por exemplo o PDM do SNIT ou do geoportal da câmara)</summary>
             <div class="antools" style="margin-top:8px"><input type="text" id="anWu" placeholder="Endereço WMS" style="flex:2 1 260px"><input type="text" id="anWl" placeholder="Nome da camada" style="flex:1 1 140px"><button class="btn ghost" id="anWb">Juntar</button></div></details>
@@ -1196,6 +1204,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
 
       <div class="panel" style="margin-top:20px"><header><h2>3 · O que pretende</h2></header>
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="anCons" style="width:20px;height:20px;accent-color:var(--acc)"> Terreno em área urbana consolidada (com rua, infra-estruturas e frente edificada)</label>
         <div class="anp" id="anWant">
           <label><input type="checkbox" value="amp" checked> Ampliar a casa <input type="text" inputmode="decimal" id="fAmp" value="80" aria-label="Área a ampliar" style="width:5.5em;min-height:36px;padding:4px 8px"> m²</label>
           <label><input type="checkbox" value="pis" checked> Legalizar a piscina</label>
@@ -1211,7 +1220,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="panel"><header><h2>Relatório preliminar</h2><span class="tag warn" id="anStamp">Por validar</span></header>
         <div id="anRep"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn acc" id="anSend">Pedir validação ao atelier</button>
+          <button class="btn acc" id="anPdf">Relatório em PDF</button><button class="btn ghost" id="anSend">Pedir validação ao atelier</button>
           <a class="btn ghost" href="#contacto" style="text-decoration:none">Falar com um arquitecto</a>
         </div>
       </div>
@@ -1827,7 +1836,7 @@ function vv(c,t,s){return `<div class="vv ${c}"><b>${t}</b><small>${s}</small></
 function renderAnRep(){const L=AN.loc,P=L.par;if(!AN.poly){$('#anRep').innerHTML='<p class="note">Desenhe o terreno para ver o relatório.</p>';return}
  const tot=n0($('#fTot').value),imp=n0($('#fImp').value),abc=n0($('#fAbc').value),ano=n0($('#fAno').value),pis=n0($('#fPis').value),anx=n0($('#fAnx').value),amp=n0($('#fAmp').value);
  const W=new Set([...document.querySelectorAll('#anWant input[type=checkbox]:checked')].map(i=>i.value));
- const drawn=Math.abs(pArea(AN.poly))/SC/SC,man=anMancha(),manA=man.length?Math.abs(pArea(man))/SC/SC:0;
+ const drawn=Math.abs(pArea(AN.poly))/SC/SC,man=anMancha(),manA0=man.length?Math.abs(pArea(man))/SC/SC:0;const ZS=AN.real&&RM.map?zStats():{lost:0,parts:[]};const manA=Math.max(0,manA0-ZS.lost);const consol=$('#anCons').checked&&L.cls!=='rus';
  const centre=r=>[r[0]+r[2]/2,r[1]+r[3]/2];const hit=r=>L.cons.find(k=>inCons(...centre(r),k));
  const pre51=ano&&ano<1951;
  let abcMax,impMax,capTxt;
@@ -1838,12 +1847,13 @@ function renderAnRep(){const L=AN.loc,P=L.par;if(!AN.poly){$('#anRep').innerHTML
  const A=AN.real?(AN.auto||{}):null;
  let h=`<h3>Enquadramento</h3><dl><dt>Concelho</dt><dd>${esc(A?(A.mun||'A identificar…'):L.mun)}${A&&A.fr?' · '+esc(A.fr):''}</dd><dt>Classe de solo</dt><dd>${A?(A.crus?'<b>'+esc(A.crus)+'</b>':'Veja a cor no mapa (camada CRUS)'):esc(L.cat)}${A&&A.crusLink?` · <a href="${A.crusLink}" target="_blank" rel="noopener" style="color:var(--acc)">ficha oficial do ponto</a>`:''}</dd><dt>REN</dt><dd>${A?(A.ren?'<b>'+esc(A.ren)+'</b>':(A.mun?'Veja a mancha no mapa (camada REN)':'A identificar…'))+(A.renLink?` · <a href="${A.renLink}" target="_blank" rel="noopener" style="color:var(--acc)">ficha oficial</a>`:''):'—'}</dd><dt>Condicionantes</dt><dd>${A?esc(A.prot||'A consultar ICNF…')+`<br><span class="note">RAN: confirmar na planta de condicionantes do PDM · <a href="${(AN_GEO[A.mun]||['https://snit-sgt.dgterritorio.gov.pt/igt'])[0]}" target="_blank" rel="noopener" style="color:var(--acc)">geoportal</a></span>`:(L.cons.length?L.cons.map(k=>esc(k.t)).join('<br>'):'Nenhuma no terreno')}</dd><dt>Geologia</dt><dd>${esc(A?(A.geo||'A consultar LNEG…'):L.geo)} <span class="note">(LNEG 1:100 000)</span></dd><dt>Área</dt><dd>${m2(tot)} registada · ${m2(drawn)} desenhada</dd></dl>`;
  if(tot&&Math.abs(drawn-tot)/tot>.1)h+=vv('warn','A área desenhada difere mais de 10% da registada','Pode ser o desenho ou o registo. Antes do projecto é preciso levantamento topográfico, e talvez rectificação de áreas.');
- h+=`<h3>Capacidade construtiva</h3><dl><dt>Construção máxima</dt><dd>${m2(abcMax)}</dd><dt>Já existe</dt><dd>${m2(used)} (casa ${m2(abc)} + anexo ${m2(anx)})</dd><dt>Ainda disponível</dt><dd><b>${m2(disp)}</b></dd><dt>Implantação máxima</dt><dd>${m2(impMax)}</dd><dt>Mancha possível</dt><dd>${m2(manA)} no mapa, já sem afastamentos${L.cons.length?' e condicionantes':''}</dd></dl><p class="note" style="margin-top:6px">${esc(capTxt)} ${esc(P.src)}</p>`;
+ h+=`<h3>Capacidade construtiva</h3><dl><dt>Construção máxima</dt><dd>${m2(abcMax)}</dd><dt>Já existe</dt><dd>${m2(used)} (casa ${m2(abc)} + anexo ${m2(anx)})</dd><dt>Ainda disponível</dt><dd><b>${m2(disp)}</b></dd><dt>Implantação máxima</dt><dd>${m2(impMax)}</dd><dt>Mancha possível</dt><dd><b>${m2(manA)}</b> no mapa, já sem afastamentos${L.cons.length||ZS.parts.length?' e sem as zonas condicionadas':''}</dd>${ZS.parts.map(p=>`<dt>${esc(p.t)}</dt><dd>${m2(p.aT)} do terreno (${Math.round(p.aT/drawn*100)}%)</dd>`).join('')}</dl><p class="note" style="margin-top:6px">${esc(capTxt)} ${esc(P.src)}</p>`;
  h+=`<h3>O que pretende</h3>`;let proc=new Set();
+ ZS.parts.forEach(p=>{if(p.t==='RAN')h+=vv('warn',`RAN em ${Math.round(p.aT/drawn*100)}% do terreno`,'Na RAN não se constrói sem parecer favorável da entidade regional da RAN (Decreto-Lei n.º 73/2009). A obra deve ficar na parte fora da RAN; a mancha verde útil já a exclui.');else if(p.t==='REN')h+=vv('no',`REN em ${Math.round(p.aT/drawn*100)}% do terreno`,'Na REN a construção é, em regra, interdita (Decreto-Lei n.º 166/2008), salvo as excepções do regime. A mancha útil já a exclui.');else h+=vv('warn',`${esc(p.t)} em ${Math.round(p.aT/drawn*100)}% do terreno`,'Confirmar o regime desta condicionante na planta de condicionantes do PDM.')});
  if(A&&A.renHit)h+=vv('no',A.renHit===A.renPts?'O terreno está em REN':'Parte do terreno está em REN','Em REN a construção é, em regra, interdita. Só com as excepções do regime da REN e comunicação ou parecer da CCDR Algarve. A mancha de implantação tem de ficar fora da REN.');
  if(pre51)h+=vv('ok',`Casa inscrita na matriz em ${ano}: possível isenção de licença`,'Se a construção for anterior ao RGEU (1951), a câmara pode certificar a isenção. Ampliações, piscina e anexo posteriores legalizam-se à parte. A data da matriz não prova sozinha a data de construção.');
  if(W.has('amp')){if(L.cls==='rus'){const ok=abc+amp<=abcMax;h+=vv(ok?'warn':'no',ok?`Ampliar ${m2(amp)}: possível, com condições`:`Ampliar ${m2(amp)}: excede o limite`,ok?`Só se a casa for legal (ou isenta). A ampliação tem de ficar fora da REN e da RAN, dentro da mancha verde. Fica com ${m2(abc+amp)} de ${m2(abcMax)}.`:`Ficaria com ${m2(abc+amp)}, acima de ${m2(abcMax)}.`);proc.add('lic')}
-  else{const ok=used+amp<=abcMax;h+=vv(ok?'ok':'no',ok?`Ampliar ${m2(amp)}: viável em princípio`:`Ampliar ${m2(amp)}: excede em ${m2(used+amp-abcMax)}`,ok?`Fica com ${m2(used+amp)} de ${m2(abcMax)}. Tem de caber na mancha verde.${L.cons.length?' A parte do terreno na faixa costeira fica de fora.':''}`:`Pode ampliar até ${m2(disp)}. Ou reduzir o anexo, ou pedir PIP para confirmar outra solução.`);proc.add(L.cls==='lot'?'cp':'lic')}}
+  else{const ok=used+amp<=abcMax;h+=vv(ok?'ok':'no',ok?`Ampliar ${m2(amp)}: viável em princípio`:`Ampliar ${m2(amp)}: excede em ${m2(used+amp-abcMax)}`,ok?`Fica com ${m2(used+amp)} de ${m2(abcMax)}. Tem de caber na mancha verde.${L.cons.length?' A parte do terreno na faixa costeira fica de fora.':''}`:`Pode ampliar até ${m2(disp)}. Ou reduzir o anexo, ou pedir PIP para confirmar outra solução.`);proc.add(L.cls==='lot'?'cp':consol?'cpz':'lic')}}
  if(W.has('pis')){const k=hit(L.pool);if(k)h+=vv('no','Legalizar a piscina: em regra não é possível',`Está em ${esc(k.t.split(' · ')[0])}. Só com as excepções da lei e parecer da entidade. Alternativa: deslocar para a mancha verde.`);
   else if(L.cls==='rus')h+=vv('warn','Legalizar a piscina: possível, a confirmar',`Fora de REN e RAN e associada à habitação. O PDM pode limitar a área (tem ${m2(pis)}).`);
   else h+=vv(L.cls==='lot'?'warn':'ok','Legalizar a piscina: legalizável em princípio',`Conta para a área impermeabilizada, não para a construção. ${L.cls==='lot'?'Confirmar se o alvará admite piscinas no lote. ':''}Verificar afastamentos às estremas.`);proc.add('leg')}
@@ -1851,8 +1861,11 @@ function renderAnRep(){const L=AN.loc,P=L.par;if(!AN.poly){$('#anRep').innerHTML
   else{const ok=used<=abcMax;h+=vv(ok?'ok':'no',ok?'Legalizar o anexo: cabe nos índices':'Legalizar o anexo: excede os índices',`O anexo (${m2(anx)}) conta para a área de construção.${ok?'':' Pode ser preciso demolir parte.'}`)}proc.add('leg')}
  if(W.has('nova'))h+=vv(manA>=40?'ok':'warn','Piscina nova',manA>=40?'Há área livre na mancha verde. Fica sujeita aos afastamentos e à impermeabilização máxima.':'A mancha disponível é pequena. É preciso estudo de implantação.');
  if(W.has('casa')){if(L.cls==='rus')h+=vv('no','Casa nova: muito restrita em solo rústico','Em solo rústico, a construção nova depende da parcela mínima e das regras do PDM e do PROT Algarve. Pode perder-se a área existente. Pedir PIP antes de decidir.');
-  else h+=vv('ok','Casa nova: viável em princípio',`Até ${m2(abcMax)} de construção e ${m2(impMax)} de implantação, dentro da mancha verde.`);proc.add(L.cls==='lot'?'cp':'pip')}
+  else h+=vv('ok','Casa nova: viável em princípio',`Até ${m2(abcMax)} de construção e ${m2(impMax)} de implantação, dentro da mancha verde.`);proc.add(L.cls==='lot'?'cp':consol?'cpz':'pip')}
  const PR={lic:'Licença (art. 4.º n.º 2 do RJUE), ou primeiro um PIP qualificado para ter a resposta da câmara por escrito.',cp:'Comunicação prévia (art. 4.º n.º 4): o lote tem alvará de loteamento com parâmetros definidos.',leg:'Legalização (art. 102.º-A): levantamento do existente, comparação com o processo camarário e projecto de legalização.',pip:'PIP qualificado (art. 14.º n.º 2) para fixar a solução antes de investir no projecto.'};
+ PR.cpz='Comunicação prévia (art. 4.º n.º 4 do RJUE): obras de construção, alteração ou ampliação em zona urbana consolidada que cumpram o PDM e o RGEU. Não precisa de licença: entrega-se o projecto completo com os termos de responsabilidade e a obra pode avançar se a câmara não a rejeitar no prazo legal. Não se aplica a imóveis classificados ou em vias de classificação.';
+ if(proc.has('cpz')&&(ZS.parts.length||(A&&A.renHit))){proc.add('cpzc');PR.cpzc='Se a obra ficar toda fora da RAN/REN, mantém-se a comunicação prévia. Se tocar a parte condicionada, é preciso o parecer da entidade e, em regra, passa a licença.'}
+ if(L.cls==='urb'&&!consol&&(proc.has('lic')||proc.has('pip'))){proc.add('cpq');PR.cpq='Se o terreno estiver em área urbana consolidada (com rua, infra-estruturas e frente edificada), pode seguir por comunicação prévia: marque essa opção acima.'}
  if(L.cons.some(k=>k.t.startsWith('POC')))proc.add('apa');PR.apa='Parecer da APA por estar junto à faixa de salvaguarda da orla costeira.';
  if(L.cons.some(k=>/REN|RAN/.test(k.t)))proc.add('ccdr');PR.ccdr='Se a obra tocar a REN ou a RAN: comunicação à CCDR Algarve ou parecer da entidade regional da RAN.';
  h+=`<h3>Procedimento recomendado</h3><ul style="margin:0;padding-left:18px;font-size:14.5px">${[...proc].map(k=>`<li>${PR[k]}</li>`).join('')}</ul>`;
@@ -1928,7 +1941,7 @@ function initReal2(){
  if(L.esri)ov['Áreas protegidas, planos de ordenamento (ICNF)']=L.esri.dynamicMapLayer({url:'https://sigservices.icnf.pt/server/rest/services/BDG/POAP/MapServer',opacity:.6});
  RM.ctl=L.control.layers({'Satélite (Esri)':esri,'Ortofotomapa satélite DGT 2023':dgt,'Mapa de ruas (Esri)':osm},ov,{collapsed:innerWidth<700,position:'topright'}).addTo(m);
  L.control.scale({imperial:false}).addTo(m);
- AN.real=true;AN.poly=null;anOwn();rdInit();$('#anArea').textContent='';document.querySelector('.anleg').hidden=true;renderAnRep();$('#anLoc').options[0]&&[...$('#anLoc').options].forEach(o=>o.textContent=o.textContent.replace('Exemplo:','Regras de exemplo:'));
+ AN.real=true;AN.poly=null;anOwn();rdInit();setTimeout(rmLegend,100);$('#anArea').textContent='';document.querySelector('.anleg').hidden=true;renderAnRep();$('#anLoc').options[0]&&[...$('#anLoc').options].forEach(o=>o.textContent=o.textContent.replace('Exemplo:','Regras de exemplo:'));
  if(m.pm){m.pm.setLang('pt_pt');m.pm.setGlobalOptions({pinning:false,snappable:true,allowSelfIntersection:false});m.pm.addControls({position:'topleft',drawMarker:false,drawCircleMarker:false,drawPolyline:false,drawCircle:false,drawText:false,drawRectangle:true,drawPolygon:true,editMode:true,dragMode:true,removalMode:true,cutPolygon:false,rotateMode:false,oneBlock:false});
   m.on('pm:remove',e=>{if(e.layer===RM.parcel){RM.parcel=null;if(RM.mancha){m.removeLayer(RM.mancha);RM.mancha=null}AN.poly=null;renderAnRep();$('#anArea').textContent='';$('#anHint').textContent='Terreno apagado. Desenhe outro com o botão de polígono.'}});
   m.on('pm:create',e=>{if(RM.parcel)m.removeLayer(RM.parcel);m.removeLayer(e.layer);rmSet(e.layer.getLatLngs()[0])});}
@@ -1944,12 +1957,24 @@ function rdShow(){if(RD.line)RM.map.removeLayer(RD.line);if(RD.dots)RM.map.remov
  RD.line=L.polyline(RD.pts.concat(RD.pts.length>2?[RD.pts[0]]:[]),{color:'#ffcc00',weight:3,dashArray:'4 4',pmIgnore:true}).addTo(RM.map);
  RD.dots=L.layerGroup(RD.pts.map(p=>L.circleMarker(p,{radius:7,color:'#ffcc00',fillOpacity:1,pmIgnore:true}))).addTo(RM.map);
  $('#rmUndo').hidden=!RD.pts.length;$('#rmDone').hidden=RD.pts.length<3;$('#rmMsg').textContent=RD.pts.length<3?`Toque nos cantos do terreno (${RD.pts.length} marcados).`:`${RD.pts.length} cantos. Carregue em Concluir terreno quando acabar.`}
-function rdStop(){RD.on=false;RD.pts=[];if(RD.line)RM.map.removeLayer(RD.line);if(RD.dots)RM.map.removeLayer(RD.dots);RD.line=RD.dots=null;$('#rmUndo').hidden=$('#rmDone').hidden=true;$('#rmDraw').textContent='Desenhar o terreno';RM.map.getContainer().style.cursor=''}
+function rdStop(){RD.on=false;RD.mode=null;RD.pts=[];$('#zDrawB').textContent='Marcar zona';if(RD.line)RM.map.removeLayer(RD.line);if(RD.dots)RM.map.removeLayer(RD.dots);RD.line=RD.dots=null;$('#rmUndo').hidden=$('#rmDone').hidden=true;$('#rmDraw').textContent='Desenhar o terreno';RM.map.getContainer().style.cursor=''}
+/* zonas condicionadas marcadas à mão (RAN, REN, outra) */
+AN.zones=[];
+const ZCOL={RAN:'#c0392b',REN:'#e67e22','Outra condicionante':'#8e44ad'};
+function zSvg(z){const o=RM.o||AN_LL.alm;return z.lls.map(l=>{const[x,y]=toM(l,o);return[400+x*SC,250+y*SC]})}
+function hull(P){const p=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(p.length<3)return p;const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}for(const q of p.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+function clipPoly(subj,clip){let out=subj;const c=clip;const s=Math.sign(pArea(c))||1;for(let i=0;i<c.length&&out.length;i++){const A=c[i],B=c[(i+1)%c.length];const inside=q=>s*((B[0]-A[0])*(q[1]-A[1])-(B[1]-A[1])*(q[0]-A[0]))>=0;const inp=out;out=[];for(let j=0;j<inp.length;j++){const P=inp[j],Q=inp[(j+1)%inp.length];const ip=inside(P),iq=inside(Q);if(ip)out.push(P);if(ip!==iq){const d1=(B[0]-A[0])*(P[1]-A[1])-(B[1]-A[1])*(P[0]-A[0]),d2=(B[0]-A[0])*(Q[1]-A[1])-(B[1]-A[1])*(Q[0]-A[0]);const t=d1/(d1-d2);out.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t])}}}return out}
+function zStats(){if(!AN.poly||!AN.zones.length)return{lost:0,parts:[]};const man=anMancha();let lost=0;const parts=AN.zones.map(z=>{const zs=hull(zSvg(z));const inT=clipPoly(AN.poly,zs),inM=man.length?clipPoly(man,zs):[];const aT=inT.length>2?Math.abs(pArea(inT))/SC/SC:0,aM=inM.length>2?Math.abs(pArea(inM))/SC/SC:0;lost+=aM;return{t:z.t,aT,aM}});return{lost,parts}}
+function zDraw(){if(!RM.map)return;(RM.zL||[]).forEach(l=>RM.map.removeLayer(l));RM.zL=AN.zones.map((z,i)=>L.polygon(z.lls,{color:ZCOL[z.t],weight:2,dashArray:'5 4',fillColor:ZCOL[z.t],fillOpacity:.35,pmIgnore:true}).bindTooltip(z.t,{permanent:true,direction:'center',className:'ztip'}).addTo(RM.map));
+ $('#zList').innerHTML=AN.zones.map((z,i)=>`<span class="chip" style="border-color:${ZCOL[z.t]}">${esc(z.t)} <button class="zx" data-zx="${i}" aria-label="Apagar zona">×</button></span>`).join('')}
+
 function rdInit(){const m=RM.map;
- m.on('click',e=>{if(!RD.on)return;RD.pts.push(e.latlng);rdShow()});
- $('#rmDraw').addEventListener('click',()=>{if(RD.on){rdStop();$('#rmMsg').textContent='Desenho cancelado.';return}RD.on=true;RD.pts=[];$('#rmDraw').textContent='Cancelar';m.getContainer().style.cursor='crosshair';rdShow()});
+ m.on('click',e=>{if(!RD.on){rmPop(e.latlng);return}RD.pts.push(e.latlng);rdShow()});
+ $('#zDrawB').addEventListener('click',()=>{if(RD.on){rdStop();return}RD.on=true;RD.mode='zone';RD.pts=[];$('#zDrawB').textContent='Cancelar zona';m.getContainer().style.cursor='crosshair';rdShow();$('#rmMsg').textContent='Toque nos cantos da zona '+$('#zType').value+'.'});
+ $('#zList').addEventListener('click',e=>{const i=e.target.dataset.zx;if(i===undefined)return;AN.zones.splice(+i,1);zDraw();renderAnRep()});
+ $('#rmDraw').addEventListener('click',()=>{if(RD.on){rdStop();$('#rmMsg').textContent='Desenho cancelado.';return}RD.on=true;RD.mode='parcel';RD.pts=[];$('#rmDraw').textContent='Cancelar';m.getContainer().style.cursor='crosshair';rdShow()});
  $('#rmUndo').addEventListener('click',()=>{RD.pts.pop();rdShow()});
- $('#rmDone').addEventListener('click',()=>{if(RD.pts.length<3)return;const p=RD.pts.slice();rdStop();if(RM.parcel){m.removeLayer(RM.parcel);RM.parcel=null}rmSet(p);$('#rmMsg').textContent='Terreno desenhado. Pode acertar os cantos com o botão Editar do mapa.';$('#anRep').scrollIntoView({behavior:'smooth',block:'start'})});}
+ $('#rmDone').addEventListener('click',()=>{if(RD.pts.length<3)return;const p=RD.pts.slice();const zm=RD.mode==='zone';rdStop();if(zm){AN.zones.push({t:$('#zType').value,lls:p});zDraw();renderAnRep();$('#rmMsg').textContent='Zona marcada. A mancha útil já a exclui.';return}if(RM.parcel){m.removeLayer(RM.parcel);RM.parcel=null}rmSet(p);$('#rmMsg').textContent='Terreno desenhado. Pode acertar os cantos com o botão Editar do mapa.';$('#anRep').scrollIntoView({behavior:'smooth',block:'start'})});}
 const DICO={'Albufeira':'0801','Alcoutim':'0802','Aljezur':'0803','Castro Marim':'0804','Faro':'0805','Lagoa':'0806','Lagos':'0807','Loulé':'0808','Monchique':'0809','Olhão':'0810','Portimão':'0811','São Brás de Alportel':'0812','Silves':'0813','Tavira':'0814','Vila do Bispo':'0815','Vila Real de Santo António':'0816'};
 const CRUS_URL='https://servicos.dgterritorio.pt/SDISNITWMSCRUS/WMService.aspx';
 const renURL=mun=>`https://servicos.dgterritorio.pt/SDISNITWMSREN_${DICO[mun]}_1/service.svc/get`;
@@ -1958,15 +1983,24 @@ function xmlVals(t){const doc=new DOMParser().parseFromString(t,'text/xml');cons
 function rmCrus(lat,lon){AN.auto.crusLink=gfi(CRUS_URL,'CRUS',lat,lon,'text/html');
  fetch(gfi(CRUS_URL,'CRUS',lat,lon,'text/xml')).then(r=>r.text()).then(t=>{const v=xmlVals(t);const pick=v.filter(x=>/solo|espa|aglomerado|edifica/i.test(x));AN.auto.crus=pick.length?pick.slice(0,3).join(' · '):(v.length?v.slice(0,3).join(' · '):'Sem classificação neste ponto');
   const c=AN.auto.crus.toLowerCase();const rule=/r[úu]stico|agr[íi]cola|florestal|natural|edifica[çc][ãa]o dispersa|aglomerado rural/.test(c)?'que':/urbano|habitacional|central|baixa densidade|atividades|tur[íi]stic/.test(c)?'alm':null;
-  if(rule){$('#anLoc').value=rule;anOwn();AN.loc.cat=AN.auto.crus+' (CRUS)'}renderAnRep()}).catch(()=>{AN.auto.crus='';renderAnRep()})}
+  if(rule){$('#anLoc').value=rule;anOwn();AN.loc.cat=AN.auto.crus+' (CRUS)';$('#anCons').checked=rule==='alm'&&/central|habitacional|baixa densidade/.test(c)}renderAnRep()}).catch(()=>{AN.auto.crus='';renderAnRep()})}
 function rmRen(mun,pts){if(!DICO[mun]){AN.auto.ren='Concelho fora do Algarve: confirmar no SNIT';renderAnRep();return}
  const base=renURL(mun);const lay0='Carta_da_REN_-_'+mun.replace(/ /g,'_');
- const go=layer=>{if(RM.renL){RM.map.removeLayer(RM.renL);RM.ctl.removeLayer(RM.renL)}RM.renL=L.tileLayer.wms(base,{layers:layer,format:'image/png',transparent:true,opacity:.55,version:'1.3.0',attribution:'REN © DGT/CCDR'}).addTo(RM.map);RM.ctl.addOverlay(RM.renL,'REN de '+mun+' (DGT)');
+ const go=layer=>{RM.renBase=base;RM.renLayer=layer;setTimeout(rmLegend,50);if(RM.renL){RM.map.removeLayer(RM.renL);RM.ctl.removeLayer(RM.renL)}RM.renL=L.tileLayer.wms(base,{layers:layer,format:'image/png',transparent:true,opacity:.55,version:'1.3.0',attribution:'REN © DGT/CCDR'}).addTo(RM.map);RM.ctl.addOverlay(RM.renL,'REN de '+mun+' (DGT)');
   const [cLat,cLon]=RM.o;AN.auto.renLink=gfi(base,layer,cLat,cLon,'text/html');renderAnRep();
   Promise.all(pts.map(p=>fetch(gfi(base,layer,p[0],p[1],'text/xml')).then(r=>r.text()).then(t=>xmlVals(t).filter(x=>!/^Carta/.test(x))).catch(()=>null))).then(rs=>{if(rs.every(r=>r===null)){AN.auto.ren='';renderAnRep();return}
    const hits=rs.filter(r=>r&&r.length);AN.auto.renHit=hits.length;AN.auto.renPts=rs.length;AN.auto.ren=hits.length?`REN em ${hits.length===rs.length?'todo o terreno':'parte do terreno'}: ${[...new Set(hits.flat())].slice(0,3).join(' · ')}`:'Fora da REN nos pontos verificados';renderAnRep()})};
  fetch(base+'?SERVICE=WMS&REQUEST=GetCapabilities').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'text/xml');const n=[...d.querySelectorAll('Layer > Name')].map(x=>x.textContent);go(n.find(x=>/REN/i.test(x))||n[0]||lay0)}).catch(()=>go(lay0))}
 
+
+function rmPop(ll){const mun=(AN.auto&&AN.auto.mun&&DICO[AN.auto.mun])?AN.auto.mun:$('#anMun').value;const ifr=(t,u)=>`<p style="margin:6px 0 2px;font-weight:700">${t}</p><iframe src="${u}" style="width:260px;height:120px;border:1px solid #ddd;border-radius:6px;background:#fff"></iframe>`;
+ let h=ifr('Classe de solo (CRUS, DGT)',gfi(CRUS_URL,'CRUS',ll.lat,ll.lng,'text/html'));if(RM.renBase)h+=ifr('REN de '+esc(mun),gfi(RM.renBase,RM.renLayer,ll.lat,ll.lng,'text/html'));
+ L.popup({maxWidth:290}).setLatLng(ll).setContent(`<div style="font-size:13px">${h}<p style="margin:6px 0 0;color:#666">${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}</p></div>`).openOn(RM.map)}
+function rmLegend(){const lg=u=>`${u}?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=`;let h=`<figure><figcaption>Classe de solo (CRUS)</figcaption><img alt="Legenda CRUS" src="${lg(CRUS_URL)}CRUS"></figure>`;
+ if(RM.renBase)h+=`<figure><figcaption>REN</figcaption><img alt="Legenda REN" src="${lg(RM.renBase)}${encodeURIComponent(RM.renLayer)}"></figure>`;
+ h+=AN.zones.length?`<figure><figcaption>Zonas marcadas</figcaption>${[...new Set(AN.zones.map(z=>z.t))].map(t=>`<div><span style="display:inline-block;width:12px;height:12px;background:${ZCOL[t]};opacity:.6;margin-right:6px"></span>${esc(t)}</div>`).join('')}</figure>`:'';
+ h+=`<figure><figcaption>Análise</figcaption><div><span style="display:inline-block;width:12px;height:12px;border:2px solid #1d3bd1;margin-right:6px"></span>Terreno</div><div><span style="display:inline-block;width:12px;height:12px;background:#2fbf71;opacity:.6;margin-right:6px"></span>Mancha de implantação</div></figure>`;
+ $('#anLegend').innerHTML=h;$('#anLegend').querySelectorAll('img').forEach(i=>i.onerror=()=>i.parentNode.remove())}
 function rmAuto(c){AN.auto={};renderAnRep();const[lat,lon]=c;rmCrus(lat,lon);
  fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=14&accept-language=pt&lat=${lat}&lon=${lon}`).then(r=>r.json()).then(j=>{const a=j.address||{};const cand=[a.municipality,a.county,a.city,a.town].filter(Boolean).map(x=>x.replace(/^Município de /,''));
   const mun=MUN.map(r=>r[0]).find(n=>cand.some(c=>c.toLowerCase()===n.toLowerCase()))||cand[0]||'';AN.auto.mun=mun;AN.auto.fr=a.village||a.suburb||a.town||'';
@@ -1976,6 +2010,28 @@ function rmAuto(c){AN.auto={};renderAnRep();const[lat,lon]=c;rmCrus(lat,lon);
  idf('sig.lneg.pt/server/rest/services/CGP100k_Algarve/MapServer',rs=>{AN.auto.geo=rs.length?[...new Set(rs.map(r=>txt(r.attributes)).filter(Boolean))].slice(0,2).join(' · ')||rs[0].layerName:'Fora da carta do Algarve';renderAnRep()},()=>{AN.auto.geo='Serviço do LNEG indisponível neste momento';renderAnRep()});
  idf('sigservices.icnf.pt/server/rest/services/BDG/POAP/MapServer',rs=>{AN.auto.prot=rs.length?'Área protegida: '+[...new Set(rs.map(r=>txt(r.attributes)||r.layerName))].slice(0,3).join(' · '):'Fora de áreas protegidas (ICNF)';renderAnRep()},()=>{AN.auto.prot='Serviço do ICNF indisponível neste momento';renderAnRep()});
 }
+
+$('#anCons').addEventListener('change',renderAnRep);
+$('#anPdf').addEventListener('click',()=>{if(!AN.poly){toast('Desenhe primeiro o terreno');return}
+ const A=AN.auto||{},L0=AN.loc,P=L0.par,d=new Date().toLocaleDateString('pt-PT',{day:'numeric',month:'long',year:'numeric'});
+ const c=RM.o?`${RM.o[0].toFixed(5)}, ${RM.o[1].toFixed(5)}`:'';
+ let head=document.getElementById('pdfHead');if(!head){head=document.createElement('div');head.id='pdfHead';$('#v-analise .an').before(head)}
+ head.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #141414;padding-bottom:6px;margin-bottom:10px"><b style="font-family:Archivo,sans-serif;font-size:20px">.atelier<span style="color:#1d3bd1">405</span>. architects</b><span style="font-size:12px">Almancil · Guimarães · ${d}</span></div><h2 class="pkeep" style="margin:0 0 4px">Análise preliminar de terreno</h2><p style="margin:0 0 10px;font-size:13px">${esc(A.mun||$('#anMun').value)}${A.fr?' · '+esc(A.fr):''} · coordenadas ${c} · área desenhada ${m2(Math.abs(pArea(AN.poly))/SC/SC)}</p>`;
+ let rules=document.getElementById('pdfRules');if(!rules){rules=document.createElement('div');rules.id='pdfRules';$('#v-analise .an').after(rules)}
+ const par=L0.cls==='urb'?`Índice de utilização ${P.iu} · índice de ocupação ${P.io} · ${P.pis} pisos · afastamento ${P.af} m`:L0.cls==='lot'?`Quadro do alvará: ${P.abcLot} m² de construção · ${P.impLot} m² de implantação · afastamento ${P.af} m`:`Ampliação de habitação legal até ${P.abcRus} m² · afastamento ${P.af} m`;
+ rules.innerHTML=`<h2 class="pkeep">Regras aplicadas a este caso</h2><table style="width:100%;border-collapse:collapse;font-size:12.5px" border="1" cellpadding="6">
+ <tr><th align="left">Tema</th><th align="left">Regra usada</th><th align="left">Fonte</th></tr>
+ <tr><td>Classe de solo</td><td>${esc(A.crus||L0.cat)}</td><td>Carta do Regime de Uso do Solo (DGT), a confirmar no PDM em vigor</td></tr>
+ <tr><td>Parâmetros</td><td>${esc(par)}</td><td>${esc(P.src)}</td></tr>
+ <tr><td>Área urbana consolidada</td><td>${$('#anCons').checked?'Sim, indicado pelo utilizador ou pela classe de solo':'Não indicada'}</td><td>RJUE, art. 2.º (definição) e art. 4.º n.º 4 (comunicação prévia)</td></tr>
+ <tr><td>REN</td><td>${esc(A.ren||'Ver mancha no mapa')}${AN.zones.some(z=>z.t==='REN')?' · zona marcada à mão':''}</td><td>Carta da REN do concelho (DGT/CCDR Algarve) · Decreto-Lei n.º 166/2008</td></tr>
+ <tr><td>RAN</td><td>${AN.zones.some(z=>z.t==='RAN')?'Zona marcada à mão no terreno, excluída da mancha':'Confirmar na planta de condicionantes'}</td><td>Planta de condicionantes do PDM · Decreto-Lei n.º 73/2009</td></tr>
+ <tr><td>Áreas protegidas</td><td>${esc(A.prot||'—')}</td><td>ICNF</td></tr>
+ <tr><td>Geologia</td><td>${esc(A.geo||L0.geo)}</td><td>LNEG, Carta Geológica do Algarve 1:100 000</td></tr>
+ <tr><td>Procedimentos</td><td>PIP (art. 14.º), licença (art. 4.º n.º 2), comunicação prévia (art. 4.º n.º 4), legalização (art. 102.º-A)</td><td>RJUE, Decreto-Lei n.º 555/99, na redacção em vigor</td></tr></table>
+ <p style="font-size:11.5px;margin-top:10px">Relatório preliminar gerado automaticamente a partir de dados públicos. Não substitui a consulta do PDM em vigor, da planta de condicionantes, do processo camarário nem o levantamento topográfico. Validação do arquitecto: ______________________</p>`;
+ if(RM.map&&RM.parcel){RM.map.invalidateSize();RM.map.fitBounds(RM.parcel.getBounds(),{padding:[30,30]})}
+ setTimeout(()=>{try{window.print()}catch(e){toast('Use Partilhar > Imprimir > Guardar em PDF')}},700)});
 let anK=null;
 $('#anDocs').addEventListener('click',e=>{const k=e.target.dataset.and;if(k){anK=k;$('#anFile').click()}});
 $('#anFile').addEventListener('change',e=>{const fs=[...e.target.files];if(!fs.length||!anK)return;AN.docs[anK]=fs.map(f=>f.name).join(', ');e.target.value='';if(anK==='cad'||anK==='crp'){anFill();toast('Documento lido: áreas e ano preenchidos')}anK=null;anDocsRender();renderAnRep()});
