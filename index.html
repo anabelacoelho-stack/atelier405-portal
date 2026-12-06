@@ -248,7 +248,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 #pdfView .pvpage{background:#fff;margin:14px auto;padding:18px;max-width:760px;box-shadow:0 2px 14px #0002}#pdfView .pdfbox{width:auto;max-width:720px}
 body.pvon{overflow:hidden}
 @media print{body.pvon>*:not(#pdfView){display:none!important}body.pvon #pdfView,body.pvon #pdfView *{visibility:visible!important}body.pvon #pdfView{position:static;overflow:visible;background:#fff;padding:0}body.pvon .pvbar{display:none!important}body.pvon #pdfView .pvpage{box-shadow:none;margin:0;padding:0;max-width:none}body.pvon{overflow:visible}}
-.pdfbox{width:720px;margin:0;background:#fff;color:#141414;font:12px/1.45 Inter,system-ui,sans-serif;padding:0}.pdfbox h3{font-size:15px;margin:12px 0 4px}.pdfbox dl{display:grid;grid-template-columns:34% 66%;gap:2px 8px;margin:0}.pdfbox dd{margin:0}.pdfbox .minis{grid-template-columns:repeat(4,1fr)}.pdfbox .phs{grid-template-columns:repeat(3,1fr)}.pdfbox .vv{border-left:3px solid #999;padding:4px 8px;margin:5px 0}.pdfbox .vv b{display:block}.pdfbox .vv.ok{border-color:#2f8f4e}.pdfbox .vv.warn{border-color:#d08b00}.pdfbox .vv.no{border-color:#c0392b}.pdfbox table{width:100%;border-collapse:collapse}.pdfbox h2{font-size:18px}.pdfbox .ikpi{grid-template-columns:repeat(4,1fr)}.pdfbox .ikpi div{background:#f2efe8}.pdfbox .btab{font-size:12px}.pdfbox .btab small{color:#666}.pdfbox .btab tr.sub td{background:#f2efe8}
+.pdfbox{width:720px;margin:0;background:#fff;color:#141414;font:12px/1.45 Inter,system-ui,sans-serif;padding:0}.pdfbox h3{font-size:15px;margin:12px 0 4px}.pdfbox dl{display:grid;grid-template-columns:34% 66%;gap:2px 8px;margin:0}.pdfbox dd{margin:0}.pdfbox .minis{grid-template-columns:repeat(4,1fr)}.pdfbox .phs{grid-template-columns:repeat(3,1fr)}.pdfbox .vv{border-left:3px solid #999;padding:4px 8px;margin:5px 0}.pdfbox .vv b{display:block}.pdfbox .vv.ok{border-color:#2f8f4e}.pdfbox .vv.warn{border-color:#d08b00}.pdfbox .vv.no{border-color:#c0392b}.pdfbox table{width:100%;border-collapse:collapse}.pdfbox h2{font-size:18px}.pdfbox .ikpi{grid-template-columns:repeat(5,1fr)}.pdfbox .ikpi div{background:#f2efe8}.pdfbox .btab{font-size:12px}.pdfbox .btab small{color:#666}.pdfbox .btab tr.sub td{background:#f2efe8}
 .ansteps{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.5}.ansteps li{margin:2px 0}
 .offt{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.offt td,.offt th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}.offt td:first-child{width:38%;color:var(--mute)}.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.phs figure{margin:0}.phs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line)}.phs figcaption{font-size:11.5px}.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.mini{margin:0}.mini svg{width:100%;border:1px solid var(--line);border-radius:6px;display:block}.mini figcaption{font-size:11.5px;line-height:1.35;margin-top:3px}.ml span{display:block}.ml i{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:middle}@media(max-width:600px){.minis{grid-template-columns:repeat(2,1fr)}}
 @media print{@page{size:A4;margin:12mm}body *{visibility:hidden}header,footer,.cta{display:none!important}#v-analise,#v-analise *{visibility:visible}#v-analise{position:absolute;left:0;top:0;width:100%}
@@ -1241,7 +1241,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="antools"><input type="text" id="anQ" placeholder="Morada, local ou coordenadas (37.107, -8.049)" style="flex:1 1 240px"><button class="btn ghost" id="anQB">Procurar</button><button class="btn ghost" id="anGeoB">Estou aqui</button></div>
           <p class="note" id="cadMsg" style="margin:4px 0 8px">Aproxime o mapa para ver o cadastro.</p>
           <div class="antools"><button class="btn acc" id="anGo" disabled>Começar análise</button></div>
-          <div class="antools" id="anDrawBar"><button class="btn ghost" id="rmDraw">Desenhar à mão</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="zType" aria-label="Tipo de zona" style="min-height:44px"><option>RAN</option><option>REN</option><option>Outra condicionante</option></select><button class="btn ghost" id="zDrawB">Marcar zona</button></span><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir</button><button class="btn ghost" id="rmEdit" hidden>Acertar cantos</button><button class="btn ghost" id="rmClear">Limpar e recomeçar</button><button class="chip" id="rmInfo" aria-pressed="false">Consultar ponto</button><span class="note" style="opacity:.6">versão 6 dez, 12:40</span> <span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
+          <div class="antools" id="anDrawBar"><button class="btn ghost" id="rmDraw">Desenhar à mão</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="zType" aria-label="Tipo de zona" style="min-height:44px"><option>RAN</option><option>REN</option><option>Outra condicionante</option></select><button class="btn ghost" id="zDrawB">Marcar zona</button></span><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir</button><button class="btn ghost" id="rmEdit" hidden>Acertar cantos</button><button class="btn ghost" id="rmClear">Limpar e recomeçar</button><button class="chip" id="rmInfo" aria-pressed="false">Consultar ponto</button><span class="note" style="opacity:.6">versão 6 dez · margem 50%</span> <span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
           <div id="zList" class="antools"></div>
           <div id="anLmap" style="height:460px;border-radius:12px;border:1px solid var(--line)"></div>
           <div id="anLegend" class="anleg2"></div>
@@ -1326,6 +1326,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <label>Estado do existente<select id="iEst"><option value="0">Só terreno, sem casa</option><option value="0.65">Para recuperar</option><option value="0.8" selected>Precisa de obras</option><option value="1">Bom estado</option><option value="1.15">Remodelado</option></select></label>
       <label>Área existente (m²)<input type="text" inputmode="decimal" id="iAex"></label>
       <label>Área final depois da obra (m²)<input type="text" inputmode="decimal" id="iAfi"></label>
+      <label>Valor de venda depois da obra<select id="iVen"><option value="1.25">Renovação corrente · 1,25× a mediana</option><option value="1.6">Boa renovação · 1,6×</option><option value="2">Reabilitação de alto padrão · 2×</option><option value="2.5">Luxo · 2,5×</option><option value="3">Prime · 3×</option></select></label>
+      <label>Margem do promotor sobre o custo (%)<input type="text" inputmode="decimal" id="iMar" value="50"></label>
       <label>Preço de compra (€, se já sabe)<input type="text" inputmode="decimal" id="iBuy" placeholder="Em branco = valor estimado"></label>
       <label>Projecto (meses)<input type="text" inputmode="numeric" id="iMp" value="6"></label>
       <label>Licenciamento (meses)<input type="text" inputmode="numeric" id="iMl" value="6"></label>
@@ -2304,7 +2306,7 @@ document.addEventListener('click',e=>{const i=e.target.dataset&&e.target.dataset
 /* ORÇAMENTO por capítulos */
 const B_M2={cor:[1300,1800],alt:[2200,3000],lux:[3000,4500],exc:[4500,6500]};
 const B_REM={cor:[600,900],alt:[900,1200],lux:[1100,1600],exc:[1600,2400]};
-const B_CAP=[['Estaleiro e trabalhos preparatórios','Montagem, vedação, implantação',3],['Movimento de terras e fundações','Escavação, sapatas, ensoleiramento',8],['Estrutura','Betão armado, lajes, pilares',17],['Toscos','Alvenarias, rebocos, impermeabilizações, isolamentos',12],['Cobertura','Laje ou telhado, isolamento, rufos',6],['Caixilharia','Janelas, portadas, vidros, estores',10],['Electricidade e ITED','Quadros, iluminação, telecomunicações, domótica',7],['Canalização e esgotos','Águas, esgotos, pluviais',5],['Climatização e águas quentes','Bomba de calor, piso radiante, ventilação',6],['Revestimentos','Pavimentos, paredes, tectos, pinturas',14],['Louças sanitárias','Sanitas, lavatórios, bases de duche',2.5],['Torneiras','Misturadoras e acessórios',1.5],['Carpintarias','Portas, roupeiros, cozinha',8]];
+const B_CAP=[['Estaleiro, demolições e preparação','Montagem, vedação, demolições interiores, implantação',3],['Movimento de terras e fundações','Escavação, sapatas, ensoleiramento',8],['Estrutura','Betão armado, lajes, pilares',17],['Toscos','Alvenarias, rebocos, impermeabilizações, isolamentos',12],['Cobertura','Laje ou telhado, isolamento, rufos',6],['Caixilharia','Janelas, portadas, vidros, estores',10],['Electricidade e ITED','Quadros, iluminação, telecomunicações, domótica',7],['Canalização e esgotos','Águas, esgotos, pluviais',5],['Climatização e águas quentes','Bomba de calor, piso radiante, painéis solares, ventilação',6],['Revestimentos','Pavimentos, paredes, tectos, pinturas',14],['Louças sanitárias','Sanitas, lavatórios, bases de duche',2.5],['Torneiras','Misturadoras e acessórios',1.5],['Carpintarias','Portas, roupeiros, cozinha',8]];
 const B_REMW={0:1,1:.2,2:.3,3:.6,4:.6,5:1.4,6:1.4,7:1.4,8:1.3,9:1.5,10:1.6,11:1.6,12:1.4};
 const B_PIS={cor:[900,1300],alt:[1200,1600],lux:[1500,2200],exc:[2200,3200]};
 const B_EXT={cor:[50,90],alt:[90,160],lux:[160,280],exc:[280,450]};
@@ -2345,17 +2347,17 @@ function invMun(){const m=(AN.auto&&AN.auto.mun)||($('#anMun')&&$('#anMun').valu
 function invAuto(){const set=(id,v)=>{const e=$(id);if(!e.dataset.u)e.value=v};const k=invMun();set('#iRef',k?INE_M2[k]:3338);if(!$('#iRef').dataset.u)$('#iRef').dataset.mun=k||'Algarve';
  const abc=n0($('#fAbc').value);set('#iAex',Math.round(abc*100)/100||0);set('#iEst',abc?'0.8':'0');
  const t=$('#bTipo').value,ba=n0($('#bArea').value);set('#iAfi',Math.round((t==='nova'?ba:t==='amp'?abc+ba:abc||ba)*100)/100);
- set('#iMo',t==='rem'?12:ba>400?24:ba>200?18:14)}
+ set('#iMo',t==='rem'?(ba>250?14:12):ba>400?24:ba>200?18:14);set('#iVen',{cor:'1.25',alt:'2',lux:'2.5',exc:'3'}[$('#bNiv').value]||'2')}
 function invDefaults(){renderInv()}
 function renderInv(){if(!$('#invOut'))return;invAuto();const ref=n0($('#iRef').value),seg=n0($('#iSeg').value),est=n0($('#iEst').value),aex=n0($('#iAex').value),afi=n0($('#iAfi').value);
  const tot=n0($('#fTot').value),buyIn=n0($('#iBuy').value);const M=[n0($('#iMp').value),n0($('#iMl').value),n0($('#iMo').value),n0($('#iMv').value)],mt=M.reduce((a,b)=>a+b,0)||1;
  const m2=ref*seg;const vCasa=est?aex*m2*est:0;
- const novo=m2*1.25; // imóvel novo ou remodelado de raiz vende acima da mediana, que mistura casas usadas
+ const fv=n0($('#iVen').value)||2,mar=n0($('#iMar').value)/100;const novo=ref*fv; // venda depois da obra: múltiplo da mediana do concelho (pressuposto do atelier)
  const venda=afi*novo;
  const obra=(BUD.T[0]+BUD.T[1])/2,obraLo=BUD.T[0],obraHi=BUD.T[1];
  const custoVenda=.0615; // comissão 5% + IVA
- const lucroP=.18; // margem do promotor para o valor residual
- const resid=Math.max(0,(venda*(1-custoVenda)-obra)/(1+lucroP)/1.075);
+ // preço máximo de compra para garantir a margem do promotor sobre o custo total (compra + impostos + obra)
+ const resid=Math.max(0,(venda*(1-custoVenda)/(1+mar)-obra)/1.075);
  const atual=est?vCasa:resid;const compra=buyIn||atual;const impC=compra*.075;
  const inv=compra+impC+obra,liq=venda*(1-custoVenda),lucro=liq-inv,roi=inv?lucro/inv:0,anual=inv&&liq>0?Math.pow(liq/inv,12/mt)-1:0;
  const lucroLo=venda*.9*(1-custoVenda)-(compra+impC+obraHi),lucroHi=venda*1.1*(1-custoVenda)-(compra+impC+obraLo);
@@ -2364,22 +2366,22 @@ function renderInv(){if(!$('#invOut'))return;invAuto();const ref=n0($('#iRef').v
  const tr=(t,s,v,cls='')=>`<tr class="${cls}"><td>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</td><td class="r">${v}</td></tr>`;const pc=x=>(x*100).toLocaleString('pt-PT',{maximumFractionDigits:1})+'%';
  const L=['Projecto','Licenciamento','Obra','Venda'];
  $('#invOut').innerHTML=`<h3 style="margin:0 0 4px">Cronologia do investimento · ${mt} meses</h3><div class="gantt">${M.map((m,i)=>m?`<div class="g${i+1}" style="flex:${m}">${L[i]} ${m} m</div>`:'').join('')}</div>
- <div class="ikpi"><div><span>${est?'Valor actual da casa':'Valor do terreno (residual)'}</span><b>${eurR(atual)}</b></div><div><span>Valor de venda depois da obra</span><b>${eurR(venda)}</b></div><div><span>Lucro estimado</span><b style="color:${lucro>=0?'var(--ok)':'var(--warn)'}">${eurR(lucro)}</b></div><div><span>Rentabilidade por ano</span><b>${pc(anual)}</b></div></div>
+ <div class="ikpi"><div><span>${est?'Valor de mercado actual':'Valor do terreno (residual)'}</span><b>${eurR(est?vCasa:resid)}</b></div><div><span>Compra máxima para ${Math.round(mar*100)}% de margem</span><b>${eurR(resid)}</b></div><div><span>Valor de venda depois da obra</span><b>${eurR(venda)}</b></div><div><span>Lucro estimado</span><b style="color:${lucro>=0?'var(--ok)':'var(--warn)'}">${eurR(lucro)}</b></div><div><span>Rentabilidade por ano</span><b>${pc(anual)}</b></div></div>
  <div class="scroll" style="margin-top:12px"><table class="btab"><tbody>
  ${tr('Referência de mercado',`${INV.mun}: ${ref.toLocaleString('pt-PT')} €/m² (mediana INE) × ${String(seg).replace('.',',')} pela localização e segmento`,Math.round(m2).toLocaleString('pt-PT',{useGrouping:true})+' €/m²')}
  ${est?tr('Casa existente',`${aex.toLocaleString('pt-PT')} m² × ${Math.round(m2).toLocaleString('pt-PT')} €/m² × ${String(est).replace('.',',')} pelo estado`,eurR(vCasa)):''}
- ${tr('Terreno pelo método residual',`Venda menos obra, custos de venda (6,15%), impostos de compra e margem do promotor de 18%${tot?' · '+Math.round(resid/tot).toLocaleString('pt-PT')+' €/m² de terreno':''}`,eurR(resid))}
+ ${tr(est?'Preço máximo de compra':'Terreno pelo método residual',`Para o promotor ganhar ${Math.round(mar*100)}% sobre o custo total: venda líquida a dividir por ${(1+mar).toLocaleString('pt-PT')}, menos a obra e os impostos de compra${tot?' · '+Math.round(resid/tot).toLocaleString('pt-PT')+' €/m² de terreno':''}`,eurR(resid))}
  ${tr('Compra',buyIn?'Preço indicado':'Igual ao valor estimado',eurR(compra))}
  ${tr('IMT, imposto do selo e escritura','Cerca de 7,5% num imóvel para investimento',eurR(impC))}
  ${tr('Obra, honorários, taxas e IVA','Ponto médio do orçamento acima ('+eurR(obraLo)+' a '+eurR(obraHi)+')',eurR(obra))}
  ${tr('Investimento total','',eurR(inv),'sub')}
- ${tr('Valor de venda depois da obra',`${afi.toLocaleString('pt-PT')} m² × ${Math.round(novo).toLocaleString('pt-PT')} €/m² (casa nova ou renovada, 25% acima da referência)`,eurR(venda))}
+ ${tr('Valor de venda depois da obra',`${afi.toLocaleString('pt-PT')} m² × ${Math.round(novo).toLocaleString('pt-PT')} €/m² (${String(fv).replace('.',',')}× a mediana do concelho)`,eurR(venda))}
  ${tr('Comissão de venda com IVA','6,15%',eurR(venda*custoVenda))}
- ${tr('Lucro antes de impostos',`Total ${pc(roi)} em ${mt} meses · intervalo ${eurR(lucroLo)} a ${eurR(lucroHi)} (venda ±10% e obra no mínimo ou máximo)`,eurR(lucro),'sub')}
+ ${tr('Lucro antes de impostos',`Margem ${pc(roi)} sobre o custo em ${mt} meses · intervalo ${eurR(lucroLo)} a ${eurR(lucroHi)} (venda ±10% e obra no mínimo ou máximo)`,eurR(lucro),'sub')}
  ${tr('Rentabilidade anual composta','Sem financiamento. Não inclui IRS ou IRC, mais-valias nem custos de manter o imóvel',pc(anual))}
  </tbody></table></div>
- <p class="note" style="margin-top:8px">${esc(INE_SRC)} Os factores de localização, de estado e de casa nova são pressupostos do atelier e pode alterá-los. Estimativa indicativa: não é uma avaliação certificada nem aconselhamento financeiro. Para um valor com garantia, pedir uma avaliação a um perito avaliador registado na CMVM.</p>`}
-['#iRef','#iSeg','#iEst','#iAex','#iAfi','#iBuy','#iMp','#iMl','#iMo','#iMv'].forEach(id=>{$(id).addEventListener('input',e=>{if(e.isTrusted)$(id).dataset.u=1;renderInv()});$(id).addEventListener('change',e=>{if(e.isTrusted)$(id).dataset.u=1;renderInv()})});
+ <p class="note" style="margin-top:8px">${esc(INE_SRC)} Os factores de localização, de estado e de valor de venda e a margem do promotor (50%) são pressupostos do atelier e pode alterá-los. Estimativa indicativa: não é uma avaliação certificada nem aconselhamento financeiro. Para um valor com garantia, pedir uma avaliação a um perito avaliador registado na CMVM.</p>`}
+['#iRef','#iSeg','#iEst','#iAex','#iAfi','#iBuy','#iMp','#iMl','#iMo','#iMv','#iVen','#iMar'].forEach(id=>{$(id).addEventListener('input',e=>{if(e.isTrusted)$(id).dataset.u=1;renderInv()});$(id).addEventListener('change',e=>{if(e.isTrusted)$(id).dataset.u=1;renderInv()})});
 ['#bTipo','#bNiv','#bArea','#bPis','#bExt','#bMur','#bIva'].forEach(id=>$(id).addEventListener('input',renderBud));
 ['#bTipo','#bNiv','#bIva'].forEach(id=>$(id).addEventListener('change',renderBud));
 
@@ -2539,7 +2541,7 @@ renderAll();renderAnalise();initReal();route();window.addEventListener('hashchan
 }
 
 /* Actualização automática da app instalada no iPhone: se o servidor tiver uma versão nova, recarrega. */
-const APPV='2026-12-06-leads1';
+const APPV='2026-12-06-inv2';
 (function(){if(!/^https?:/.test(location.protocol))return;const k='a405_upd';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 </script>
 </body>
