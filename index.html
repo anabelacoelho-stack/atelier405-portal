@@ -221,13 +221,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .anleg2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:8px}.anleg2 figure{margin:0;font-size:12.5px;color:var(--mute)}.anleg2 img{display:block;max-width:220px;max-height:260px;background:#fff;border:1px solid var(--line);border-radius:6px}
 .zx{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;padding:0 0 0 6px}.ztip{background:rgba(255,255,255,.85);border:0;box-shadow:none;font-weight:700;font-size:12px}
 #pdfHead,#pdfRules{display:none}
+
+#botBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 18px;font:600 15px/1 Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0003;cursor:pointer;min-height:48px}
+#botBtn i{width:9px;height:9px;border-radius:50%;background:#3ccf6e;display:inline-block}
+#bot{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:901;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 48px #0004;display:none;flex-direction:column;overflow:hidden}
+#bot.on{display:flex}#bot.on~#botBtn,body.pvon #botBtn{display:none}
+#bot .bh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}#bot .bh b{font-size:15px}#bot .bh small{display:block;color:var(--mute);font-size:12px}#bot .bh button{margin-left:auto;background:none;border:0;color:var(--ink);font-size:24px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+#bot .bm{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px;display:flex;flex-direction:column;gap:8px}
+#bot .m{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+#bot .m.b{background:var(--sand);align-self:flex-start;border-bottom-left-radius:4px}#bot .m.u{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#bot .ch{display:flex;flex-wrap:wrap;gap:6px}#bot .ch button{border:1px solid var(--acc);color:var(--acc);background:var(--bg);border-radius:999px;padding:8px 12px;font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer;min-height:40px}
+#bot .ch button:hover{background:var(--accbg)}#bot form.bf{display:grid;gap:8px;background:var(--sand);padding:12px;border-radius:14px}#bot form.bf input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+#bot .bi{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#bot .bi input{flex:1;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--bg);color:var(--ink)}#bot .bi button{min-height:44px;border-radius:999px;border:0;background:var(--acc);color:#fff;padding:0 16px;font-weight:600}
+#bot .bn{font-size:11px;color:var(--mute);text-align:center;padding:0 10px 8px}
+@media print{#bot,#botBtn{display:none!important}}
+
+.gantt{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 4px;font-size:12px;font-weight:600}.gantt div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden;padding:0 4px}
+.gantt .g1{background:#1d3bd1}.gantt .g2{background:#6b7fe0}.gantt .g3{background:#141414}.gantt .g4{background:#2f8f4e}
+.ikpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.ikpi div{background:var(--sand);border-radius:12px;padding:12px}.ikpi b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.ikpi span{font-size:12.5px;color:var(--mute)}
+#lTab td[data-l="Encaminhar"]{display:flex;flex-wrap:wrap;gap:4px}#lTab .chip,.lt{white-space:nowrap}
+.rgpd{display:grid;gap:6px;font-size:13.5px}.rgpd label{display:flex;gap:8px;align-items:flex-start;line-height:1.35}.rgpd input{margin-top:2px;width:18px;height:18px;flex:none}.rgpd .rgi{display:flex;gap:6px;flex-wrap:wrap}.rgpd .rgi label{border:1px solid var(--line);border-radius:999px;padding:6px 10px;align-items:center}
+#bot .rgpd{font-size:12.5px}.lt{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:1px;background:var(--sand)}.lt.on{background:var(--accbg);color:var(--acc)}.lt.sent{background:#2f8f4e;color:#fff}
 #pdfView{position:fixed;inset:0;z-index:9999;background:#e9e9e6;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 40px}
 #pdfView .pvbar{position:sticky;top:0;z-index:2;background:#141414;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #pdfView .pvbar .btn.ghost{color:#fff;border-color:#fff6}#pdfView .pvhelp{flex-basis:100%;margin:2px 0 0;font-size:12px;opacity:.8}
 #pdfView .pvpage{background:#fff;margin:14px auto;padding:18px;max-width:760px;box-shadow:0 2px 14px #0002}#pdfView .pdfbox{width:auto;max-width:720px}
 body.pvon{overflow:hidden}
 @media print{body.pvon>*:not(#pdfView){display:none!important}body.pvon #pdfView,body.pvon #pdfView *{visibility:visible!important}body.pvon #pdfView{position:static;overflow:visible;background:#fff;padding:0}body.pvon .pvbar{display:none!important}body.pvon #pdfView .pvpage{box-shadow:none;margin:0;padding:0;max-width:none}body.pvon{overflow:visible}}
-.pdfbox{width:720px;margin:0;background:#fff;color:#141414;font:12px/1.45 Inter,system-ui,sans-serif;padding:0}.pdfbox h3{font-size:15px;margin:12px 0 4px}.pdfbox dl{display:grid;grid-template-columns:34% 66%;gap:2px 8px;margin:0}.pdfbox dd{margin:0}.pdfbox .minis{grid-template-columns:repeat(4,1fr)}.pdfbox .phs{grid-template-columns:repeat(3,1fr)}.pdfbox .vv{border-left:3px solid #999;padding:4px 8px;margin:5px 0}.pdfbox .vv b{display:block}.pdfbox .vv.ok{border-color:#2f8f4e}.pdfbox .vv.warn{border-color:#d08b00}.pdfbox .vv.no{border-color:#c0392b}.pdfbox table{width:100%;border-collapse:collapse}.pdfbox h2{font-size:18px}
+.pdfbox{width:720px;margin:0;background:#fff;color:#141414;font:12px/1.45 Inter,system-ui,sans-serif;padding:0}.pdfbox h3{font-size:15px;margin:12px 0 4px}.pdfbox dl{display:grid;grid-template-columns:34% 66%;gap:2px 8px;margin:0}.pdfbox dd{margin:0}.pdfbox .minis{grid-template-columns:repeat(4,1fr)}.pdfbox .phs{grid-template-columns:repeat(3,1fr)}.pdfbox .vv{border-left:3px solid #999;padding:4px 8px;margin:5px 0}.pdfbox .vv b{display:block}.pdfbox .vv.ok{border-color:#2f8f4e}.pdfbox .vv.warn{border-color:#d08b00}.pdfbox .vv.no{border-color:#c0392b}.pdfbox table{width:100%;border-collapse:collapse}.pdfbox h2{font-size:18px}.pdfbox .ikpi{grid-template-columns:repeat(4,1fr)}.pdfbox .ikpi div{background:#f2efe8}.pdfbox .btab{font-size:12px}.pdfbox .btab small{color:#666}.pdfbox .btab tr.sub td{background:#f2efe8}
 .ansteps{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.5}.ansteps li{margin:2px 0}
 .offt{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.offt td,.offt th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}.offt td:first-child{width:38%;color:var(--mute)}.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.phs figure{margin:0}.phs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line)}.phs figcaption{font-size:11.5px}.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.mini{margin:0}.mini svg{width:100%;border:1px solid var(--line);border-radius:6px;display:block}.mini figcaption{font-size:11.5px;line-height:1.35;margin-top:3px}.ml span{display:block}.ml i{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:middle}@media(max-width:600px){.minis{grid-template-columns:repeat(2,1fr)}}
 @media print{@page{size:A4;margin:12mm}body *{visibility:hidden}header,footer,.cta{display:none!important}#v-analise,#v-analise *{visibility:visible}#v-analise{position:absolute;left:0;top:0;width:100%}
@@ -977,6 +998,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </script>
 </head>
 <body>
+<div id="bot" role="dialog" aria-label="Assistente do atelier"><div class="bh"><div><b>Assistente .atelier405.</b><small>Responde a dúvidas e marca uma conversa com a arquitecta</small></div><button id="botX" aria-label="Fechar">×</button></div><div class="bm" id="botM" aria-live="polite"></div><form class="bi" id="botF"><input id="botI" placeholder="Escreva a sua pergunta" autocomplete="off" enterkeyhint="send"><button>Enviar</button></form><div class="bn">Respostas indicativas. A decisão sobre o seu caso é sempre de um arquitecto do atelier.</div></div><button id="botBtn" aria-label="Abrir o assistente"><i></i>Fale connosco</button>
+
 <header>
   <div class="bar">
     <a class="logo" href="#projectos">.atelier<b>405</b>. <span style="font-weight:400;font-size:14px;color:var(--mute)">.architects.</span></a>
@@ -1118,6 +1141,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
   <div class="grid2" style="margin-top:20px">
     <div class="panel"><header><h2>Clientes e propostas</h2></header><div class="pipe" id="aPipe"></div></div>
+    <div class="panel" style="margin-top:20px"><header><h2>Leads e encaminhamento</h2><span class="note">Campanhas, assistente, análise e contacto</span></header>
+      <div class="ikpi" id="lKpi"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0" id="lFil"><button class="chip" data-lf="all" aria-pressed="true">Todos</button><button class="chip" data-lf="arq" aria-pressed="false">Arquitectura</button><button class="chip" data-lf="imo" aria-pressed="false">Imobiliária</button><button class="chip" data-lf="cred" aria-pressed="false">Crédito</button><button class="chip" data-lf="novo" aria-pressed="false">Por encaminhar</button><button class="chip" id="lCsv">Exportar CSV</button></div>
+      <div class="scroll"><table class="btab stack" id="lTab"><thead><tr><th>Contacto</th><th>Origem</th><th>Pedido</th><th>Interesse</th><th>RGPD</th><th>Encaminhar</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" style="margin-top:8px">Para medir campanhas, use links com utm_source e utm_campaign (por exemplo ?utm_source=meta&amp;utm_campaign=moradias-algarve). Só se partilha um lead com a imobiliária ou o crédito se o cliente o autorizou para esse destino. O intermediário de crédito tem de estar registado no Banco de Portugal.</p>
+    </div>
     <div class="panel"><header><h2>Automático</h2><span class="note">O que deixa de fazer à mão</span></header>
       <ul class="rows auto" id="aAuto"></ul></div>
   </div>
@@ -1212,7 +1241,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="antools"><input type="text" id="anQ" placeholder="Morada, local ou coordenadas (37.107, -8.049)" style="flex:1 1 240px"><button class="btn ghost" id="anQB">Procurar</button><button class="btn ghost" id="anGeoB">Estou aqui</button></div>
           <p class="note" id="cadMsg" style="margin:4px 0 8px">Aproxime o mapa para ver o cadastro.</p>
           <div class="antools"><button class="btn acc" id="anGo" disabled>Começar análise</button></div>
-          <div class="antools" id="anDrawBar"><button class="btn ghost" id="rmDraw">Desenhar à mão</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="zType" aria-label="Tipo de zona" style="min-height:44px"><option>RAN</option><option>REN</option><option>Outra condicionante</option></select><button class="btn ghost" id="zDrawB">Marcar zona</button></span><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir</button><button class="btn ghost" id="rmEdit" hidden>Acertar cantos</button><button class="btn ghost" id="rmClear">Limpar e recomeçar</button><button class="chip" id="rmInfo" aria-pressed="false">Consultar ponto</button><span class="note" style="opacity:.6">versão 6 dez, 11:55 (PDF iPhone)</span> <span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
+          <div class="antools" id="anDrawBar"><button class="btn ghost" id="rmDraw">Desenhar à mão</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="zType" aria-label="Tipo de zona" style="min-height:44px"><option>RAN</option><option>REN</option><option>Outra condicionante</option></select><button class="btn ghost" id="zDrawB">Marcar zona</button></span><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir</button><button class="btn ghost" id="rmEdit" hidden>Acertar cantos</button><button class="btn ghost" id="rmClear">Limpar e recomeçar</button><button class="chip" id="rmInfo" aria-pressed="false">Consultar ponto</button><span class="note" style="opacity:.6">versão 6 dez, 12:40</span> <span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
           <div id="zList" class="antools"></div>
           <div id="anLmap" style="height:460px;border-radius:12px;border:1px solid var(--line)"></div>
           <div id="anLegend" class="anleg2"></div>
@@ -1264,6 +1293,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <button class="btn ghost" id="anGo2" disabled>Começar análise</button><button class="btn acc" id="anPdf">Relatório em PDF</button><button class="btn ghost" id="anSend">Pedir validação ao atelier</button>
           <a class="btn ghost" href="#contacto" style="text-decoration:none">Falar com um arquitecto</a>
         </div>
+        <div class="anlead" style="margin-top:12px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><input id="anNome" placeholder="O seu nome" autocomplete="name"><input id="anCont" placeholder="Telemóvel ou email" autocomplete="email"></div>
+        <div class="rgpd" data-rg="an" style="margin-top:8px"></div>
       </div>
     </aside>
   </div>
@@ -1285,6 +1316,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <p class="note" style="margin-top:10px" id="bSrc"></p>
   </div>
 
+
+  <h2 style="margin-top:44px" id="investimento">Valor e investimento</h2>
+  <p class="note" style="margin:6px 0 12px">Uma primeira leitura de mercado: quanto vale hoje a casa ou o terreno, quanto pode valer depois da obra e quanto tempo e dinheiro o investimento pede. É uma estimativa indicativa a partir das medianas do INE, não uma avaliação imobiliária certificada.</p>
+  <div class="panel" id="invPanel">
+    <div class="bf">
+      <label>Valor de referência do concelho (€/m²)<input type="text" inputmode="decimal" id="iRef"></label>
+      <label>Localização e segmento<select id="iSeg"><option value="1">Média do concelho</option><option value="1.25" selected>Boa localização</option><option value="1.6">Gama alta</option><option value="2.5">Prime (Quinta do Lago, Vale do Lobo e semelhantes)</option></select></label>
+      <label>Estado do existente<select id="iEst"><option value="0">Só terreno, sem casa</option><option value="0.65">Para recuperar</option><option value="0.8" selected>Precisa de obras</option><option value="1">Bom estado</option><option value="1.15">Remodelado</option></select></label>
+      <label>Área existente (m²)<input type="text" inputmode="decimal" id="iAex"></label>
+      <label>Área final depois da obra (m²)<input type="text" inputmode="decimal" id="iAfi"></label>
+      <label>Preço de compra (€, se já sabe)<input type="text" inputmode="decimal" id="iBuy" placeholder="Em branco = valor estimado"></label>
+      <label>Projecto (meses)<input type="text" inputmode="numeric" id="iMp" value="6"></label>
+      <label>Licenciamento (meses)<input type="text" inputmode="numeric" id="iMl" value="6"></label>
+      <label>Obra (meses)<input type="text" inputmode="numeric" id="iMo" value="24"></label>
+      <label>Venda (meses)<input type="text" inputmode="numeric" id="iMv" value="6"></label>
+    </div>
+    <div id="invOut" style="margin-top:14px"></div>
+  </div>
   <h2 style="margin-top:44px">O que é automático e o que valida o arquitecto</h2>
   <div class="cols3" style="margin-top:12px">
     <div class="panel"><h3>Automático</h3><ul>
@@ -1442,6 +1491,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <label>Tipo de projecto<br><select id="kType" style="width:100%"><option>Estudo de viabilidade de terreno</option><option>Legalização de imóvel existente</option><option>Moradia de luxo</option><option>Reabilitação</option><option>Interiores</option><option>Museu ou equipamento cultural</option><option>Loteamento</option></select></label>
     <label>Localização<br><input type="text" id="kLoc" style="width:100%"></label>
     <label>Descreva a ideia<br><textarea id="kText"></textarea></label>
+    <label>Telemóvel ou email<br><input type="text" id="kCont" style="width:100%" required autocomplete="email"></label>
+    <div class="rgpd" data-rg="k"></div>
     <div><button class="btn acc">Enviar pedido</button></div>
     <p class="note">O pedido entra directamente no CRM do atelier, como novo contacto.</p>
   </form>
@@ -2172,8 +2223,9 @@ function rmAuto(c){AN.auto={};renderAnRep();const[lat,lon]=c;rmCrus(lat,lon);
 
 $('#anCons').addEventListener('change',renderAnRep);
 const H2P='https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js';
+function pdfInv(){const o=$('#invOut'),t=$('#bTot');if(!o||!o.innerHTML)return '';return `<h2 class="pkeep" style="margin-top:16px">Orçamento e investimento</h2><p style="margin:0 0 6px">${t?t.textContent.replace('com IVA','com IVA: '):''} (detalhe por capítulos no portal)</p>`+o.innerHTML}
 function pdfBuild(){const box=document.createElement('div');box.className='pdfbox';const head=document.getElementById('pdfHead'),rules=document.getElementById('pdfRules');
- box.innerHTML=(head?head.innerHTML:'')+'<div class="pdfrep">'+$('#anRep').innerHTML+'</div>'+(rules?rules.innerHTML:'');box.querySelectorAll('button,.zx').forEach(x=>x.remove());box.querySelectorAll('.mini svg').forEach(sv=>{sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width','300');sv.setAttribute('height','300');const im=document.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv.outerHTML);im.style.cssText='width:100%;border:1px solid #ddd;border-radius:6px';sv.replaceWith(im)});box.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));return box}
+ box.innerHTML=(head?head.innerHTML:'')+'<div class="pdfrep">'+$('#anRep').innerHTML+'</div>'+pdfInv()+(rules?rules.innerHTML:'');box.querySelectorAll('button,.zx').forEach(x=>x.remove());box.querySelectorAll('.mini svg').forEach(sv=>{sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width','300');sv.setAttribute('height','300');const im=document.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv.outerHTML);im.style.cssText='width:100%;border:1px solid #ddd;border-radius:6px';sv.replaceWith(im)});box.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));return box}
 function pdfName(){const ref=(AN.cad&&AN.cad.ref)||'terreno';return `Analise-${String((AN.auto&&AN.auto.mun)||'terreno').normalize('NFD').replace(/[^\w]+/g,'')}-${String(ref).replace(/[^\w-]+/g,'')}.pdf`}
 /* Vista de relatório: funciona no iPhone (Safari e app no ecrã principal).
    1) mostra o relatório num ecrã próprio; 2) prepara o PDF em segundo plano;
@@ -2242,7 +2294,9 @@ $('#anFile').addEventListener('change',e=>{const fs=[...e.target.files];const k=
 ['#fTot','#fImp','#fAbc','#fAno','#fPis','#fAnx','#fAmp'].forEach(id=>$(id).addEventListener('input',renderAnRep));
 $('#anWant').addEventListener('change',renderAnRep);
 $('#anSend').addEventListener('click',()=>{if(!AN.poly){toast('Desenhe primeiro o terreno');return}
- AN.sent.unshift({loc:AN.loc.name,mun:AN.loc.mun,d:now(),txt:$('#anTxt').value.trim(),ok:false});$('#anStamp').textContent='Enviado ao atelier';$('#anStamp').className='tag acc';renderAnCRM();toast('Pedido enviado. Um arquitecto valida e responde na sua área de cliente')});
+ const R=rgpdRead(document.querySelector('.rgpd[data-rg="an"]'));const nm=$('#anNome').value.trim(),ct=$('#anCont').value.trim();if(!nm||!ct){toast('Indique o seu nome e um contacto para o atelier responder');$('#anNome').focus();return}if(!R.rgpd.contacto){toast('Para responder precisamos da sua autorização para tratar os dados');return}
+ AN.sent.unshift({loc:AN.loc.name,mun:AN.loc.mun,d:now(),txt:$('#anTxt').value.trim(),ok:false});
+ addLead({nome:nm,cont:ct,...leadSrc('Análise de terreno'),pedido:`Análise de terreno · ${(AN.auto&&AN.auto.mun)||AN.loc.mun||''}${INV?' · venda estimada '+eurR(INV.venda):''}`,score:INV&&INV.venda>1e6?'quente':'morno',...R});$('#anStamp').textContent='Enviado ao atelier';$('#anStamp').className='tag acc';renderAnCRM();toast('Pedido enviado. Um arquitecto valida e responde na sua área de cliente')});
 function renderAnCRM(){const el=$('#aAn');if(!el)return;const L=AN.sent.length?AN.sent:[{loc:'Almancil · espaço habitacional',mun:'Loulé',d:'05 dez 18:20',txt:'Ampliar a sala e legalizar piscina e anexo.',ok:false}];
  el.innerHTML=L.map((a,i)=>`<li><div class="t"><b>${esc(a.loc)}</b><small>${esc(a.mun)} · ${esc(a.d)} · ${esc(a.txt||'Sem descrição')}</small></div>${a.ok?'<span class="tag ok">Validado</span>':`<button class="btn ghost" data-anv="${i}">Rever e validar</button>`}</li>`).join('');
  if(!AN.sent.length)AN.sent=L;}
@@ -2262,7 +2316,7 @@ function bDefaults(){const L=AN.loc;const W=new Set([...document.querySelectorAl
  $('#bTipo').value=tipo;$('#bArea').value=area;$('#bPis').value=W.has('nova')?32:0;
  $('#bExt').value=tipo!=='nova'?0:Math.max(0,Math.min(800,Math.round((tot-imp-n0($('#fPis').value))*.6)));
  let per=0;const p=AN.poly||[];for(let i=0;i<p.length;i++){const[a,b]=p[i],[c,d]=p[(i+1)%p.length];per+=Math.hypot(c-a,d-b)}$('#bMur').value=tipo!=='nova'?0:Math.round(per/SC*.5);
- renderBud()}
+ renderBud();invDefaults()}
 function renderBud(){const tipo=$('#bTipo').value,nv=$('#bNiv').value,area=n0($('#bArea').value),pis=n0($('#bPis').value),ext=n0($('#bExt').value),mur=n0($('#bMur').value),iva=n0($('#bIva').value)/100;
  const base=tipo==='rem'?B_REM[nv]:B_M2[nv].map(v=>v*(tipo==='amp'?1.1:1));
  const rows=[];let lo=0,hi=0;
@@ -2277,16 +2331,156 @@ function renderBud(){const tipo=$('#bTipo').value,nv=$('#bNiv').value,area=n0($(
  $('#bRows').innerHTML=rows.map(r=>tr(...r)).join('')+tr('Total da obra sem IVA',`${area} m² a ${eurR(base[0])} a ${eurR(base[1])} por m², mais piscina, exteriores e muros`,lo,hi,'sub')+
   tr('Honorários de projecto','Arquitectura e especialidades, 6% a 10% da obra',hon[0],hon[1])+tr('Taxas e licenças da câmara','Referência de 2% a 4%; cada concelho tem a sua tabela',tax[0],tax[1])+
   tr(`IVA da empreitada (${iva*100}%)`,iva<.1?'Se for habitação própria e permanente, até 2029':'',ivaO[0],ivaO[1])+tr('IVA dos honorários (23%)','',ivaH[0],ivaH[1]);
+ BUD={lo,hi,T};setTimeout(renderInv,0);
  $('#bTot').innerHTML=`<span>Custo total estimado, com IVA</span><b>${eurR(T[0])} a ${eurR(T[1])}</b>`;
  $('#bSrc').innerHTML=`Fontes, dez 2026: custo por m² no Algarve de <a href="https://orcamentofacil.pt/blog/custo-construir-casa-portugal-2026" style="color:inherit">Orçamento Fácil (mar 2026)</a>, <a href="https://www.bpaproperty.com/en/blog/building-house-western-algarve-2026/" style="color:inherit">BPA Property (set 2026)</a> e <a href="https://sunnysteve.com/cost-to-build-villa-portugal-algarve-2026/" style="color:inherit">Sunny Steve (out 2026)</a>; remodelação de <a href="https://livealgarve.com/pt/blog/how-rising-renovation-costs-are-repricing-finished-homes-across-the-western-algarve-in-2026-141" style="color:inherit">LiveAlgarve (ago 2026)</a>; taxas de <a href="https://portugalbuyersagent.com/construction-in-portugal/" style="color:inherit">Portugal Buyers Agent (out 2026)</a>. O INE regista subida de 7,5% no custo de construção de habitação nova (agosto 2026). A repartição por capítulos e os valores de exteriores e muros são referências do atelier, a afinar com obras reais.`;
 }
+
+/* VALOR E INVESTIMENTO · medianas INE, 12 meses terminados no 2.º trim. 2026 (publicado a 23-10-2026). */
+const INE_M2={'Albufeira':3490,'Alcoutim':1016,'Aljezur':3234,'Castro Marim':2710,'Faro':3150,'Lagoa':3371,'Lagos':3949,'Loulé':4137,'Monchique':1628,'Olhão':2771,'Portimão':3259,'São Brás de Alportel':2452,'Silves':2860,'Tavira':3282,'Vila do Bispo':3189,'Vila Real de Santo António':3116,'Guimarães':1859};
+const INE_SRC='INE, Estatísticas de preços da habitação ao nível local: valor mediano das vendas de alojamentos familiares, 12 meses terminados no 2.º trimestre de 2026 (publicado a 23 out 2026). Algarve: 3 338 €/m².';
+const nrm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let BUD={lo:0,hi:0,T:[0,0]};let INV=null;
+function invMun(){const m=(AN.auto&&AN.auto.mun)||($('#anMun')&&$('#anMun').value)||'';const k=Object.keys(INE_M2).find(x=>nrm(m).startsWith(nrm(x)));return k||''}
+function invAuto(){const set=(id,v)=>{const e=$(id);if(!e.dataset.u)e.value=v};const k=invMun();set('#iRef',k?INE_M2[k]:3338);if(!$('#iRef').dataset.u)$('#iRef').dataset.mun=k||'Algarve';
+ const abc=n0($('#fAbc').value);set('#iAex',Math.round(abc*100)/100||0);set('#iEst',abc?'0.8':'0');
+ const t=$('#bTipo').value,ba=n0($('#bArea').value);set('#iAfi',Math.round((t==='nova'?ba:t==='amp'?abc+ba:abc||ba)*100)/100);
+ set('#iMo',t==='rem'?12:ba>400?24:ba>200?18:14)}
+function invDefaults(){renderInv()}
+function renderInv(){if(!$('#invOut'))return;invAuto();const ref=n0($('#iRef').value),seg=n0($('#iSeg').value),est=n0($('#iEst').value),aex=n0($('#iAex').value),afi=n0($('#iAfi').value);
+ const tot=n0($('#fTot').value),buyIn=n0($('#iBuy').value);const M=[n0($('#iMp').value),n0($('#iMl').value),n0($('#iMo').value),n0($('#iMv').value)],mt=M.reduce((a,b)=>a+b,0)||1;
+ const m2=ref*seg;const vCasa=est?aex*m2*est:0;
+ const novo=m2*1.25; // imóvel novo ou remodelado de raiz vende acima da mediana, que mistura casas usadas
+ const venda=afi*novo;
+ const obra=(BUD.T[0]+BUD.T[1])/2,obraLo=BUD.T[0],obraHi=BUD.T[1];
+ const custoVenda=.0615; // comissão 5% + IVA
+ const lucroP=.18; // margem do promotor para o valor residual
+ const resid=Math.max(0,(venda*(1-custoVenda)-obra)/(1+lucroP)/1.075);
+ const atual=est?vCasa:resid;const compra=buyIn||atual;const impC=compra*.075;
+ const inv=compra+impC+obra,liq=venda*(1-custoVenda),lucro=liq-inv,roi=inv?lucro/inv:0,anual=inv&&liq>0?Math.pow(liq/inv,12/mt)-1:0;
+ const lucroLo=venda*.9*(1-custoVenda)-(compra+impC+obraHi),lucroHi=venda*1.1*(1-custoVenda)-(compra+impC+obraLo);
+ if(!afi){$('#invOut').innerHTML='<p class="note">Indique a área final depois da obra para ver o valor de venda e o investimento.</p>';INV=null;return}
+ INV={ref,seg,m2,vCasa,resid,venda,obra,compra,impC,inv,lucro,roi,anual,M,mt,lucroLo,lucroHi,mun:$('#iRef').dataset.mun||''};
+ const tr=(t,s,v,cls='')=>`<tr class="${cls}"><td>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</td><td class="r">${v}</td></tr>`;const pc=x=>(x*100).toLocaleString('pt-PT',{maximumFractionDigits:1})+'%';
+ const L=['Projecto','Licenciamento','Obra','Venda'];
+ $('#invOut').innerHTML=`<h3 style="margin:0 0 4px">Cronologia do investimento · ${mt} meses</h3><div class="gantt">${M.map((m,i)=>m?`<div class="g${i+1}" style="flex:${m}">${L[i]} ${m} m</div>`:'').join('')}</div>
+ <div class="ikpi"><div><span>${est?'Valor actual da casa':'Valor do terreno (residual)'}</span><b>${eurR(atual)}</b></div><div><span>Valor de venda depois da obra</span><b>${eurR(venda)}</b></div><div><span>Lucro estimado</span><b style="color:${lucro>=0?'var(--ok)':'var(--warn)'}">${eurR(lucro)}</b></div><div><span>Rentabilidade por ano</span><b>${pc(anual)}</b></div></div>
+ <div class="scroll" style="margin-top:12px"><table class="btab"><tbody>
+ ${tr('Referência de mercado',`${INV.mun}: ${ref.toLocaleString('pt-PT')} €/m² (mediana INE) × ${String(seg).replace('.',',')} pela localização e segmento`,Math.round(m2).toLocaleString('pt-PT',{useGrouping:true})+' €/m²')}
+ ${est?tr('Casa existente',`${aex.toLocaleString('pt-PT')} m² × ${Math.round(m2).toLocaleString('pt-PT')} €/m² × ${String(est).replace('.',',')} pelo estado`,eurR(vCasa)):''}
+ ${tr('Terreno pelo método residual',`Venda menos obra, custos de venda (6,15%), impostos de compra e margem do promotor de 18%${tot?' · '+Math.round(resid/tot).toLocaleString('pt-PT')+' €/m² de terreno':''}`,eurR(resid))}
+ ${tr('Compra',buyIn?'Preço indicado':'Igual ao valor estimado',eurR(compra))}
+ ${tr('IMT, imposto do selo e escritura','Cerca de 7,5% num imóvel para investimento',eurR(impC))}
+ ${tr('Obra, honorários, taxas e IVA','Ponto médio do orçamento acima ('+eurR(obraLo)+' a '+eurR(obraHi)+')',eurR(obra))}
+ ${tr('Investimento total','',eurR(inv),'sub')}
+ ${tr('Valor de venda depois da obra',`${afi.toLocaleString('pt-PT')} m² × ${Math.round(novo).toLocaleString('pt-PT')} €/m² (casa nova ou renovada, 25% acima da referência)`,eurR(venda))}
+ ${tr('Comissão de venda com IVA','6,15%',eurR(venda*custoVenda))}
+ ${tr('Lucro antes de impostos',`Total ${pc(roi)} em ${mt} meses · intervalo ${eurR(lucroLo)} a ${eurR(lucroHi)} (venda ±10% e obra no mínimo ou máximo)`,eurR(lucro),'sub')}
+ ${tr('Rentabilidade anual composta','Sem financiamento. Não inclui IRS ou IRC, mais-valias nem custos de manter o imóvel',pc(anual))}
+ </tbody></table></div>
+ <p class="note" style="margin-top:8px">${esc(INE_SRC)} Os factores de localização, de estado e de casa nova são pressupostos do atelier e pode alterá-los. Estimativa indicativa: não é uma avaliação certificada nem aconselhamento financeiro. Para um valor com garantia, pedir uma avaliação a um perito avaliador registado na CMVM.</p>`}
+['#iRef','#iSeg','#iEst','#iAex','#iAfi','#iBuy','#iMp','#iMl','#iMo','#iMv'].forEach(id=>{$(id).addEventListener('input',e=>{if(e.isTrusted)$(id).dataset.u=1;renderInv()});$(id).addEventListener('change',e=>{if(e.isTrusted)$(id).dataset.u=1;renderInv()})});
 ['#bTipo','#bNiv','#bArea','#bPis','#bExt','#bMur','#bIva'].forEach(id=>$(id).addEventListener('input',renderBud));
 ['#bTipo','#bNiv','#bIva'].forEach(id=>$(id).addEventListener('change',renderBud));
 
 anFill();
 
+
+/* ASSISTENTE: qualificação, respostas e marcação. Protótipo com base de conhecimento do próprio site (sem serviço externo de IA). */
+const BOT={st:0,d:{},open:false};
+const BQ=[
+ {k:'tipo',q:'Para começar, que tipo de projecto tem em mente?',o:['Moradia','Construção nova','Reabilitação','Arquitectura de interiores','Apartamentos','Legalização','Projecto de investimento','Hotel ou turismo','Comércio e serviços','Indústria','Equipamento','Outro']},
+ {k:'cliente',q:'E para quem é o projecto?',o:['Para mim e a minha família','Investidor ou promotor','Empresa','Entidade pública']},
+ {k:'local',q:'Onde fica o terreno ou o imóvel?',o:['Loulé · Almancil · Quinta do Lago','Faro · Olhão · Tavira','Albufeira · Lagoa · Portimão','Barlavento · Lagos · Aljezur','Norte · Guimarães','Ainda não tenho']},
+ {k:'fase',q:'Em que ponto está?',o:['Só tenho uma ideia','Vou comprar um terreno ou imóvel','Já tenho terreno ou imóvel','Já tenho projecto e preciso de licenciar','Preciso de legalizar o existente']},
+ {k:'area',q:'Que dimensão aproximada?',o:['Até 150 m²','150 a 300 m²','300 a 600 m²','Mais de 600 m²','Não sei ainda']},
+ {k:'orc',q:'Tem um orçamento previsto para a obra?',o:['Até 300 mil €','300 mil a 1 milhão €','1 a 3 milhões €','Mais de 3 milhões €','Prefiro falar disso na conversa']},
+ {k:'prazo',q:'Quando gostaria de começar?',o:['Já, nos próximos 3 meses','Dentro de 6 meses','Daqui a 1 ano ou mais','Ainda a avaliar']},
+ {k:'extra',q:'Posso ajudar também noutra frente? Trabalhamos com uma imobiliária e um intermediário de crédito parceiros.',o:['Só arquitectura','Também comprar ou vender um imóvel','Também crédito habitação','Imobiliária e crédito']},
+ {k:'meio',q:'Obrigado. O passo seguinte é uma conversa curta com a arquitecta Anabela Coelho, sem custo. Como prefere?',o:['Chamada telefónica','Videochamada','Reunião presencial em Almancil','Reunião presencial em Guimarães','Visita ao local']},
+ {k:'hora',q:'Escolha o dia e a hora que lhe dão mais jeito:',slots:1},
+ {k:'dados',q:'Só falta saber como o contactamos:',form:1}];
+const BKB=[
+ [/honorar|quanto custa (o )?projecto|preco do projecto|orcamento do projecto/,'Os honorários são fixos e acordados na proposta, por fases. Como referência, a arquitectura e as especialidades ficam entre 6% e 10% do custo da obra, conforme a complexidade. Cada fase é faturada quando está concluída.'],
+ [/custo.*(m2|metro)|preco.*(m2|metro)|quanto custa construir|custo da obra|por metro/,'No Algarve, em dezembro de 2026, a construção ronda 1 300 a 1 800 €/m² num acabamento corrente, 2 200 a 3 000 €/m² em gama alta, 3 000 a 4 500 €/m² em luxo e 4 500 a 6 500 €/m² em casas excepcionais. Piscina, exteriores e muros somam-se. No portal tem um orçamento por capítulos.'],
+ [/iva/,'Se a casa for para habitação própria e permanente ou para arrendamento, a empreitada pode ter IVA a 6% (Decreto-Lei n.º 97/2026). Os honorários têm IVA a 23%.'],
+ [/ran\b|reserva agricola/,'Na RAN a regra é não construir, com excepções: por exemplo, a ampliação de uma casa existente e licenciada, ou uma piscina como complemento dela, até 300 m² de área impermeabilizada e com parecer da Entidade Regional da RAN. Vemos isso na análise de terreno.'],
+ [/\bren\b|reserva ecologica/,'A REN protege arribas, dunas, linhas de água e zonas de infiltração. Muitas obras só são possíveis com comunicação prévia à CCDR Algarve. Confirmamos na carta oficial do concelho.'],
+ [/pip|informacao previa|viabilidade|comprar (um )?terreno|antes de comprar/,'Antes de comprar, fazemos um estudo de viabilidade: o que o PDM permite, REN, RAN, servidões e infra-estruturas. Se for preciso garantia, pedimos um PIP à câmara. Desde outubro de 2026, um PIP qualificado favorável dispensa a licença.'],
+ [/legaliz|clandestin|sem licenca|anexo ilegal|piscina ilegal/,'Legalizamos construções existentes: levantamento, enquadramento no PDM e no regulamento municipal, e o processo de legalização na câmara (art. 102.º-A do RJUE). No portal tem um diagnóstico rápido na página Legalização.'],
+ [/prazo|quanto tempo|demora/,'Do lado da câmara, os prazos legais somam cerca de 70 dias úteis para uma moradia, mais o tempo das especialidades e das entidades consultadas. Na prática, conte com 6 a 12 meses no Algarve.'],
+ [/interior/,'Fazemos arquitectura de interiores completa: conceito, mobiliário por medida, iluminação, materiais e acompanhamento da obra, em casas novas ou existentes.'],
+ [/museu/,'Desenhamos museus e espaços culturais, do programa à museografia. Para um caso concreto, o melhor é falar com a arquitecta.'],
+ [/hotel|turism|alojamento local|aldeamento/,'Hotéis e empreendimentos turísticos têm regras próprias e parecer do Turismo de Portugal. Fazemos o estudo de viabilidade e o licenciamento completo.'],
+ [/onde|zona|concelho|trabalham|norte|guimaraes/,'Temos escritórios em Almancil (Algarve) e em Guimarães (Norte) e trabalhamos em todo o país, com foco no Algarve.'],
+ [/portal|area de cliente|acompanhar/,'Na área de cliente vê o estado do projecto, os ofícios da câmara, as faturas, as procurações para assinar e sempre a última versão do projecto.'],
+ [/contact|telefone|email|morada/,'Pode marcar já aqui uma conversa, ou usar os contactos no fim da página. Os escritórios ficam em Almancil e em Guimarães.']];
+function botFaq(t){const n=nrm(t);for(const [r,a] of BKB)if(r.test(n))return a;
+ const w=n.split(/[^a-z0-9]+/).filter(x=>x.length>3&&!/^(para|como|qual|quais|quanto|tenho|posso|esta|este|uma|sobre|fazer|pode|preciso|minha|meu)$/.test(x));if(!w.length)return null;
+ let best=null,bs=0;document.querySelectorAll('.faq details').forEach(d=>{const sm=nrm(d.querySelector('summary').textContent),tx=nrm(d.textContent);let sc=0;w.forEach(x=>{if(sm.includes(x))sc+=2;else if(tx.includes(x))sc+=.5});if(sc>bs){bs=sc;best=d}});
+ return bs>=2?best.querySelector('p,ul').textContent.trim().slice(0,600):null}
+const bM=()=>$('#botM');
+function bSay(t,who='b'){const e=document.createElement('div');e.className='m '+who;e.textContent=t;bM().appendChild(e);bM().scrollTop=1e6;return e}
+function bSlots(){const r=[];const d=new Date();d.setHours(0,0,0,0);while(r.length<4){d.setDate(d.getDate()+1);if(d.getDay()%6)r.push(new Date(d))}return r}
+function bAsk(){const s=BQ[BOT.st];if(!s)return;setTimeout(()=>{bSay(s.q);const box=document.createElement('div');
+ if(s.slots){box.className='ch';bSlots().forEach(d=>['10:00','11:30','15:00','17:30'].forEach(h=>{const b=document.createElement('button');b.type='button';b.textContent=d.toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'})+' · '+h;b.onclick=()=>bPick(b.textContent);box.appendChild(b)}));const o=document.createElement('button');o.type='button';o.textContent='Outro dia, combinamos depois';o.onclick=()=>bPick(o.textContent);box.appendChild(o)}
+ else if(s.form){box.className='bf';box.outerHTML;const f=document.createElement('form');f.className='bf';f.innerHTML='<input name="n" placeholder="Nome" required autocomplete="name"><input name="t" type="tel" placeholder="Telemóvel" autocomplete="tel" inputmode="tel"><input name="e" type="email" placeholder="Email" autocomplete="email"><div class="rgpd">'+rgpdHtml('bot')+'</div><button class="btn acc" style="min-height:44px">Confirmar marcação</button>';f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));if(!v.t&&!v.e){toast('Indique um telemóvel ou um email');return}const R=rgpdRead(f);if(!R.rgpd.contacto){toast('Para o contactarmos precisamos da sua autorização');return}BOT.d.R=R;f.remove();bSay(v.n+(v.t?' · '+v.t:'')+(v.e?' · '+v.e:''),'u');BOT.d.nome=v.n;BOT.d.tel=v.t;BOT.d.email=v.e;bDone()};const x=BOT.d.extra||'';if(/comprar|Imobili/.test(x))f.querySelector('[data-rgi="imo"]').checked=true;if(/crédito/i.test(x))f.querySelector('[data-rgi="cred"]').checked=true;bM().appendChild(f);bM().scrollTop=1e6;f.querySelector('input').focus({preventScroll:true});return}
+ else{box.className='ch';s.o.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>bPick(o);box.appendChild(b)})}
+ bM().appendChild(box);bM().scrollTop=1e6},250)}
+function bPick(v){bM().querySelectorAll('.ch').forEach(c=>c.remove());bSay(v,'u');const s=BQ[BOT.st];BOT.d[s.k]=v;
+ if(s.k==='tipo'){const tip={'Reabilitação':'Boa escolha começar cedo: na reabilitação, o levantamento e a licença existente decidem quase tudo.','Legalização':'Tratamos muitas legalizações. Vamos precisar da caderneta, da certidão e de fotografias do existente.','Hotel ou turismo':'Nos empreendimentos turísticos entra o Turismo de Portugal, por isso convém um estudo de viabilidade primeiro.','Projecto de investimento':'Para investimento fazemos primeiro a capacidade construtiva e o PIP, para dar segurança à decisão.'}[v];if(tip)bSay(tip)}
+ if(s.k==='fase'&&/comprar/.test(v))bSay('Antes de assinar, vale a pena uma análise de viabilidade. Pode experimentar já a análise de terreno no portal.');
+ if(s.k==='prazo'){bSay('Se tiver alguma pergunta, escreva-a em baixo a qualquer momento.')}
+ BOT.st++;bAsk()}
+function bScore(d){let p=0;if(/Já, nos|6 meses/.test(d.prazo))p+=2;if(/Já tenho|licenciar|legalizar/.test(d.fase))p+=2;if(/1 a 3|Mais de 3|300 mil a 1/.test(d.orc))p+=2;if(/Investidor|Empresa/.test(d.cliente))p+=1;if(/Hotel|investimento|Moradia|Construção nova/.test(d.tipo))p+=1;return p>=5?'quente':p>=3?'morno':'frio'}
+function bDone(){const d=BOT.d;d.score=bScore(d);d.quando=new Date().toISOString();
+ bSay(`Está marcado o pedido: ${d.meio.toLowerCase()}, ${d.hora}. A arquitecta confirma por ${d.tel?'telefone ou SMS':'email'} até ao fim do dia útil seguinte.${d.meio==='Videochamada'?' Enviamos o link da videochamada nessa confirmação.':''}\n\nEntretanto, se tiver caderneta, certidão ou plantas, pode carregá-las na área de cliente.`);
+ const desc=`${d.tipo} · ${d.cliente} · ${d.local} · ${d.fase} · ${d.area} · ${d.orc} · ${d.prazo} · ${d.meio}: ${d.hora}${d.tel?' · '+d.tel:''}${d.email?' · '+d.email:''} · lead ${d.score} · via assistente${d.perguntas?' · perguntas: '+d.perguntas.join(' / '):''}`;
+ addLead({nome:d.nome,cont:[d.tel,d.email].filter(Boolean).join(' · '),...leadSrc('Assistente'),pedido:`${d.tipo} · ${d.local} · ${d.fase} · ${d.area} · ${d.orc} · ${d.prazo} · ${d.meio}: ${d.hora}${d.perguntas?' · perguntas: '+d.perguntas.join(' / '):''}`,score:d.score,...d.R});
+ const b=document.createElement('div');b.className='ch';const r=document.createElement('button');r.type='button';r.textContent='Começar de novo';r.onclick=()=>{BOT.st=0;BOT.d={};bM().innerHTML='';bStart()};b.appendChild(r);bM().appendChild(b)}
+function bStart(){bSay('Olá. Sou o assistente do .atelier405. Respondo a dúvidas sobre projecto, licenciamento e obra no Algarve, e marco uma conversa com a arquitecta.');bAsk()}
+$('#botBtn').onclick=()=>{$('#bot').classList.add('on');if(!BOT.open){BOT.open=true;bStart()}};
+$('#botX').onclick=()=>$('#bot').classList.remove('on');
+$('#botF').onsubmit=e=>{e.preventDefault();const t=$('#botI').value.trim();if(!t)return;$('#botI').value='';bSay(t,'u');
+ const s=BQ[BOT.st];
+ if(s&&s.o){const n=nrm(t);const hit=s.o.find(o=>nrm(o).split(/[^a-z0-9]+/).some(w=>w.length>4&&n.includes(w)));if(hit&&!/\?/.test(t)){bM().lastChild.remove();bM().querySelectorAll('.ch').forEach(c=>c.remove());bPick(hit);return}}
+ const a=botFaq(t);setTimeout(()=>{bSay(a||'Essa pergunta merece uma resposta da arquitecta. Fica registada e respondemos na conversa que vamos marcar.');(BOT.d.perguntas=BOT.d.perguntas||[]).push(t);
+  if(s&&!s.form){bM().querySelectorAll('.ch').forEach(c=>c.remove());bAsk()}},250)};
+
+/* LEADS: origem/campanha, interesse por destino, consentimento RGPD e encaminhamento */
+(function(){const q=new URLSearchParams(location.search);const src=q.get('utm_source'),cmp=q.get('utm_campaign');if(src||cmp)sessionStorage.setItem('a405_src',JSON.stringify({origem:src||'',campanha:cmp||'',meio:q.get('utm_medium')||''}));else if(!sessionStorage.getItem('a405_src')){let r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(r&&r!==location.hostname)sessionStorage.setItem('a405_src',JSON.stringify({origem:r,campanha:'',meio:'referência'}))}})();
+const leadSrc=canal=>{let o={};try{o=JSON.parse(sessionStorage.getItem('a405_src')||'{}')}catch(e){}return{canal,origem:o.origem||'directo',campanha:o.campanha||'',meio:o.meio||''}};
+const DEST={arq:'Arquitectura',imo:'Imobiliária',cred:'Crédito habitação'};
+function rgpdHtml(p){return `<div class="rgi"><label><input type="checkbox" data-rgi="imo"> Também quero ajuda para comprar ou vender um imóvel</label><label><input type="checkbox" data-rgi="cred"> Também quero informação sobre crédito habitação</label></div>
+<label><input type="checkbox" data-rgc="contacto"> Aceito que o atelier405 trate os meus dados para responder a este pedido. Pode pedir a qualquer momento para os apagar.</label>
+<label><input type="checkbox" data-rgc="parceiros"> Autorizo que os meus contactos sejam enviados à imobiliária e ao intermediário de crédito parceiros, só para o que marquei acima.</label>`}
+function rgpdRead(el){const g=k=>{const i=el.querySelector(`[data-rgi="${k}"]`);return !!(i&&i.checked)},c=k=>{const i=el.querySelector(`[data-rgc="${k}"]`);return !!(i&&i.checked)};return{int:{arq:true,imo:g('imo'),cred:g('cred')},rgpd:{contacto:c('contacto'),parceiros:c('parceiros'),data:new Date().toISOString()}}}
+document.querySelectorAll('.rgpd[data-rg]').forEach(e=>e.innerHTML=rgpdHtml(e.dataset.rg));
+let LEADS=[];try{LEADS=JSON.parse(localStorage.getItem('a405_leads2')||'null')}catch(e){}
+if(!LEADS)LEADS=[
+ {id:1,ex:1,nome:'Exemplo · Marta Lopes',cont:'91xxxxxxx',quando:'2026-12-04T10:12:00',canal:'Formulário de contacto',origem:'meta',campanha:'moradias-algarve',pedido:'Moradia · Loulé · vai comprar terreno',score:'quente',int:{arq:true,imo:true,cred:true},rgpd:{contacto:true,parceiros:true,data:'2026-12-04T10:12:00'},enc:{}},
+ {id:2,ex:1,nome:'Exemplo · Investidor Lagos',cont:'investidor@exemplo.pt',quando:'2026-12-05T16:40:00',canal:'Análise de terreno',origem:'google',campanha:'arquitecto-algarve',pedido:'Projecto de investimento · Lagos',score:'morno',int:{arq:true,imo:true,cred:false},rgpd:{contacto:true,parceiros:false,data:'2026-12-05T16:40:00'},enc:{arq:'2026-12-05'}}];
+const leadSave=()=>{try{localStorage.setItem('a405_leads2',JSON.stringify(LEADS.slice(0,300)))}catch(e){}};
+function addLead(o){o.id=Date.now();o.quando=new Date().toISOString();o.enc={};LEADS.unshift(o);leadSave();S.leads[0][1].unshift([o.nome,`${o.pedido} · ${o.canal}${o.campanha?' · '+o.campanha:''}`]);try{renderAtelier()}catch(e){}renderLeads()}
+let LF='all';
+function renderLeads(){const tb=$('#lTab tbody');if(!tb)return;
+ const f=LEADS.filter(l=>LF==='all'||(LF==='novo'?!Object.keys(l.enc||{}).length:l.int&&l.int[LF]));
+ const by={};LEADS.forEach(l=>{const k=l.campanha||l.origem||'directo';by[k]=(by[k]||0)+1});
+ $('#lKpi').innerHTML=[[LEADS.length,'Leads'],[LEADS.filter(l=>l.int.imo).length,'Interesse em imobiliária'],[LEADS.filter(l=>l.int.cred).length,'Interesse em crédito'],[LEADS.filter(l=>!Object.keys(l.enc||{}).length).length,'Por encaminhar']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ tb.innerHTML=f.map(l=>{const d=new Date(l.quando);const enc=l.enc||{};
+  const bt=k=>{const ok=k==='arq'?l.rgpd.contacto:l.rgpd.parceiros&&l.int[k];return enc[k]?`<span class="lt sent">${DEST[k]} · ${esc(enc[k])}</span>`:`<button class="chip" style="min-height:34px;padding:4px 10px;font-size:12.5px" data-lr="${l.id}:${k}" ${ok?'':'disabled title="Sem interesse ou sem autorização de partilha para este destino"'}>${DEST[k]}</button>`};
+  return `<tr><td data-l="Contacto"><b>${esc(l.nome)}</b><small>${esc(l.cont||'')} · ${d.toLocaleDateString('pt-PT',{day:'numeric',month:'short'})}</small></td><td data-l="Origem">${esc(l.canal)}<small>${esc(l.origem)}${l.campanha?' · '+esc(l.campanha):''}</small></td><td data-l="Pedido">${esc(l.pedido)}${l.score?`<small>lead ${esc(l.score)}</small>`:''}</td><td data-l="Interesse">${Object.keys(DEST).map(k=>`<span class="lt ${l.int[k]?'on':''}">${DEST[k].split(' ')[0]}</span>`).join('')}</td><td data-l="RGPD">${l.rgpd.contacto?'Contacto ✓':'Sem consentimento'}<small>Parceiros ${l.rgpd.parceiros?'✓':'✗'}</small></td><td data-l="Encaminhar">${['arq','imo','cred'].map(bt).join(' ')}</td></tr>`}).join('')||'<tr><td colspan="6" class="note">Sem leads neste filtro.</td></tr>'}
+$('#lFil').addEventListener('click',e=>{const b=e.target.closest('[data-lf]');if(!b)return;LF=b.dataset.lf;$('#lFil').querySelectorAll('[data-lf]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLeads()});
+$('#lTab').addEventListener('click',e=>{const b=e.target.closest('[data-lr]');if(!b)return;const[id,k]=b.dataset.lr.split(':');const l=LEADS.find(x=>String(x.id)===id);if(!l)return;
+ if(k!=='arq'&&!(l.rgpd.parceiros&&l.int[k])){toast('Sem autorização do cliente para partilhar com este parceiro');return}
+ l.enc=l.enc||{};l.enc[k]=new Date().toLocaleDateString('pt-PT',{day:'numeric',month:'short'});leadSave();renderLeads();toast(`Encaminhado para ${DEST[k]}. Na versão real segue por email ao parceiro, com o registo do consentimento`)});
+$('#lCsv').addEventListener('click',()=>{const h=['data','nome','contacto','canal','origem','campanha','pedido','lead','arquitectura','imobiliaria','credito','consent_contacto','consent_parceiros','encaminhado'];
+ const rows=LEADS.map(l=>[l.quando,l.nome,l.cont,l.canal,l.origem,l.campanha,l.pedido,l.score||'',l.int.arq,l.int.imo,l.int.cred,l.rgpd.contacto,l.rgpd.parceiros,Object.entries(l.enc||{}).map(([k,v])=>DEST[k]+' '+v).join(' / ')]);
+ const csv='﻿'+[h,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='leads-atelier405.csv';a.click()});
+renderLeads();
 /* CONTACTO */
-$('#kForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#kName').value.trim();if(!n)return;S.leads[0][1].unshift([n,`${$('#kType').value}${$('#kLoc').value?', '+$('#kLoc').value:''}`]);e.target.reset();renderAtelier();location.hash='atelier';toast('Pedido recebido. Entrou no CRM como novo contacto')});
+$('#kForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#kName').value.trim();if(!n)return;const R=rgpdRead(e.target.querySelector('.rgpd'));if(!R.rgpd.contacto){toast('Para responder precisamos da sua autorização para tratar os dados');return}
+ addLead({nome:n,cont:$('#kCont').value.trim(),...leadSrc('Formulário de contacto'),pedido:`${$('#kType').value}${$('#kLoc').value?' · '+$('#kLoc').value:''}${$('#kText').value.trim()?' · '+$('#kText').value.trim().slice(0,120):''}`,...R});e.target.reset();renderAtelier();location.hash='atelier';toast('Pedido recebido. Entrou no CRM como novo contacto')});
 
 document.querySelectorAll('.phases a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.ph).scrollIntoView({behavior:'smooth'})}));
 /* dialog */
@@ -2345,7 +2539,7 @@ renderAll();renderAnalise();initReal();route();window.addEventListener('hashchan
 }
 
 /* Actualização automática da app instalada no iPhone: se o servidor tiver uma versão nova, recarrega. */
-const APPV='2026-12-06-pdf2';
+const APPV='2026-12-06-leads1';
 (function(){if(!/^https?:/.test(location.protocol))return;const k='a405_upd';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 </script>
 </body>
