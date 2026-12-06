@@ -245,6 +245,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}.pk .panel{display:flex;flex-direction:column;gap:8px;position:relative}.pk .panel.sel{outline:2px solid var(--acc)}.pk h3{margin:0}.pk .pr{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.pk .pr small{font-size:13px;font-weight:400;color:var(--mute)}.pk ul{margin:0;padding-left:18px;font-size:14px;flex:1}.pk .best{position:absolute;top:-10px;right:12px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
 .ord{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.ord input,.ord select{min-height:44px;font-size:16px}.pay{display:flex;gap:8px;flex-wrap:wrap}.pay label{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px}.pay input{width:18px;height:18px}
+.pkbar{margin-top:28px}.pkbar h2{margin:0 0 4px}.pkbar .pkb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}@media(max-width:600px){.pkbar button{padding:10px 12px}.pkbar button b{font-size:14px}.pkbar button .pp{font-size:18px}}
+.pkbar button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px;font:inherit}.pkbar button:hover{border-color:var(--acc)}.pkbar button b{font-size:15.5px}.pkbar button .pp{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.pkbar button .pp small{font-size:12px;font-weight:400;color:var(--mute)}.pkbar button .go{margin-top:6px;background:var(--acc);color:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}.pkbar button.best{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+#bot .pkb button{display:block;width:100%;text-align:left;border:1px solid var(--acc);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;margin-top:6px;font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer}#bot .pkb button b{color:var(--acc)}
 #pdfView{position:fixed;inset:0;z-index:9999;background:#e9e9e6;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 40px}
 #pdfView .pvbar{position:sticky;top:0;z-index:2;background:#141414;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #pdfView .pvbar .btn.ghost{color:#fff;border-color:#fff6}#pdfView .pvhelp{flex-basis:100%;margin:2px 0 0;font-size:12px;opacity:.8}
@@ -1042,6 +1045,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <a href="#legalizacao"><b>Legalização</b><span>Regularizar o que já existe, com regras claras</span></a>
       <a href="#processo"><b>Interiores</b><span>Do mobiliário à iluminação, tudo à medida</span></a>
     </nav>
+    <div class="pkbar" data-pkbar><h2>Relatórios antes de comprar ou investir</h2><p class="note" style="margin:0">Assinados por um arquitecto do atelier, com dados oficiais e o mercado da zona.</p><div class="pkb"></div></div>
     <div id="featured"></div>
     <div class="secthead" style="margin-top:64px"><h2 style="font-size:clamp(28px,3.6vw,44px)">Índice de projectos</h2><div class="filters" id="filters" style="margin:0"></div></div>
     <ul class="index" id="cards"></ul>
@@ -1324,6 +1328,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 
   <div class="panel" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Quanto vale e quanto rende?</h3><p class="note" style="margin:4px 0 0">Valor de mercado, localização e cenário de investimento para este terreno.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="#avaliacao" id="anToAv">Abrir a avaliação</a><a class="btn acc" href="#relatorios">Encomendar relatório assinado</a></div></div>
+<div class="pkbar" data-pkbar><h2>Quer o relatório assinado?</h2><p class="note" style="margin:0">Escolha o pacote: o arquitecto revê esta análise, confirma no PDM e na câmara, e entrega em poucos dias.</p><div class="pkb"></div></div>
   <h2 style="margin-top:44px">O que é automático e o que valida o arquitecto</h2>
   <div class="cols3" style="margin-top:12px">
     <div class="panel"><h3>Automático</h3><ul>
@@ -1388,6 +1393,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div id="locOut" style="margin-top:18px"></div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" id="avPdf">Estimativa em PDF</button><a class="btn acc" href="#relatorios" style="text-decoration:none">Encomendar relatório assinado</a></div>
+  <div class="pkbar" data-pkbar><h2>Encomendar o relatório assinado</h2><p class="note" style="margin:0">Esta estimativa é automática. O relatório pago é revisto e assinado por um arquitecto.</p><div class="pkb"></div></div>
 </div></section>
 
 <!-- RELATÓRIOS -->
@@ -2545,7 +2551,7 @@ function bAsk(){const s=BQ[BOT.st];if(!s)return;setTimeout(()=>{bSay(s.q);const 
  bM().appendChild(box);bM().scrollTop=1e6},250)}
 function bPick(v){bM().querySelectorAll('.ch').forEach(c=>c.remove());bSay(v,'u');const s=BQ[BOT.st];BOT.d[s.k]=v;
  if(s.k==='tipo'){const tip={'Reabilitação':'Boa escolha começar cedo: na reabilitação, o levantamento e a licença existente decidem quase tudo.','Legalização':'Tratamos muitas legalizações. Vamos precisar da caderneta, da certidão e de fotografias do existente.','Hotel ou turismo':'Nos empreendimentos turísticos entra o Turismo de Portugal, por isso convém um estudo de viabilidade primeiro.','Projecto de investimento':'Para investimento fazemos primeiro a capacidade construtiva e o PIP, para dar segurança à decisão.'}[v];if(tip)bSay(tip)}
- if(s.k==='fase'&&/comprar/.test(v))bSay('Antes de assinar, vale a pena uma análise de viabilidade. Pode experimentar já a análise de terreno no portal.');
+ if(s.k==='fase'&&/comprar/.test(v)){bPk('Antes de assinar, vale a pena um relatório de viabilidade e avaliação. Pode encomendá-lo já:')}
  if(s.k==='prazo'){bSay('Se tiver alguma pergunta, escreva-a em baixo a qualquer momento.')}
  BOT.st++;bAsk()}
 function bScore(d){let p=0;if(/Já, nos|6 meses/.test(d.prazo))p+=2;if(/Já tenho|licenciar|legalizar/.test(d.fase))p+=2;if(/1 a 3|Mais de 3|300 mil a 1/.test(d.orc))p+=2;if(/Investidor|Empresa/.test(d.cliente))p+=1;if(/Hotel|investimento|Moradia|Construção nova/.test(d.tipo))p+=1;return p>=5?'quente':p>=3?'morno':'frio'}
@@ -2553,6 +2559,7 @@ function bDone(){const d=BOT.d;d.score=bScore(d);d.quando=new Date().toISOString
  bSay(`Está marcado o pedido: ${d.meio.toLowerCase()}, ${d.hora}. A arquitecta confirma por ${d.tel?'telefone ou SMS':'email'} até ao fim do dia útil seguinte.${d.meio==='Videochamada'?' Enviamos o link da videochamada nessa confirmação.':''}\n\nEntretanto, se tiver caderneta, certidão ou plantas, pode carregá-las na área de cliente.`);
  const desc=`${d.tipo} · ${d.cliente} · ${d.local} · ${d.fase} · ${d.area} · ${d.orc} · ${d.prazo} · ${d.meio}: ${d.hora}${d.tel?' · '+d.tel:''}${d.email?' · '+d.email:''} · lead ${d.score} · via assistente${d.perguntas?' · perguntas: '+d.perguntas.join(' / '):''}`;
  addLead({nome:d.nome,cont:[d.tel,d.email].filter(Boolean).join(' · '),...leadSrc('Assistente'),pedido:`${d.tipo} · ${d.local} · ${d.fase} · ${d.area} · ${d.orc} · ${d.prazo} · ${d.meio}: ${d.hora}${d.perguntas?' · perguntas: '+d.perguntas.join(' / '):''}`,score:d.score,...d.R});
+ bPk('Se quiser adiantar, pode encomendar já um relatório:');
  const b=document.createElement('div');b.className='ch';const r=document.createElement('button');r.type='button';r.textContent='Começar de novo';r.onclick=()=>{BOT.st=0;BOT.d={};bM().innerHTML='';bStart()};b.appendChild(r);bM().appendChild(b)}
 function bStart(){bSay('Olá. Sou o assistente do .atelier405. Respondo a dúvidas sobre projecto, licenciamento e obra no Algarve, e marco uma conversa com a arquitecta.');bAsk()}
 $('#botBtn').onclick=()=>{$('#bot').classList.add('on');if(!BOT.open){BOT.open=true;bStart()}};
@@ -2560,6 +2567,7 @@ $('#botX').onclick=()=>$('#bot').classList.remove('on');
 $('#botF').onsubmit=e=>{e.preventDefault();const t=$('#botI').value.trim();if(!t)return;$('#botI').value='';bSay(t,'u');
  const s=BQ[BOT.st];
  if(s&&s.o){const n=nrm(t);const hit=s.o.find(o=>nrm(o).split(/[^a-z0-9]+/).some(w=>w.length>4&&n.includes(w)));if(hit&&!/\?/.test(t)){bM().lastChild.remove();bM().querySelectorAll('.ch').forEach(c=>c.remove());bPick(hit);return}}
+ if(/relat[oó]rio|avalia[cç]|pacote|pre[cç]o do relat|encomend/i.test(t)){setTimeout(()=>{bPk('Temos quatro relatórios, preparados e assinados por um arquitecto:');if(s&&!s.form){bM().querySelectorAll('.ch').forEach(c=>c.remove());bAsk()}},250);return}
  const a=botFaq(t);setTimeout(()=>{bSay(a||'Essa pergunta merece uma resposta da arquitecta. Fica registada e respondemos na conversa que vamos marcar.');(BOT.d.perguntas=BOT.d.perguntas||[]).push(t);
   if(s&&!s.form){bM().querySelectorAll('.ch').forEach(c=>c.remove());bAsk()}},250)};
 
@@ -2621,6 +2629,13 @@ $('#rForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=
  addLead({nome:v.nome,cont:[v.tel,v.email].filter(Boolean).join(' · '),...leadSrc('Encomenda de relatório'),pedido:`${k.n} · ${eurI(t)} + IVA · ${v.imovel}`,score:'cliente',...R});
  f.hidden=true;$('#rDone').hidden=false;$('#rDone').innerHTML=`<h2 style="margin:0 0 6px">Encomenda confirmada</h2><p>${esc(k.n)} · ${eurI(t*1.23)} com IVA · pagamento por ${esc(o.pay)}${v.pay==='mb'?'<br><b>'+esc(ref)+'</b>':''}.</p><p>Recebe a fatura por email. Entregamos o relatório na sua área de cliente em ${$('#rExtra input[value=urg]').checked?'48 horas':k.d}. Para acelerar, carregue já a caderneta, a certidão e as plantas.</p><p class="note">Protótipo: pagamento simulado.</p><a class="btn acc" href="#cliente">Ir para a área de cliente</a>`;f.reset();RSEL=null;renderPk();$('#rDone').scrollIntoView({behavior:'smooth'})});
 renderPk();renderOrd();
+
+/* Botões dos pacotes em vários sítios */
+function pkBtns(compact){return PKG.map(k=>compact?`<button type="button" data-order="${k.id}"><b>${k.n}</b> · ${eurI(k.p)} + IVA · Encomendar</button>`:`<button type="button" data-order="${k.id}" class="${k.best?'best':''}"><b>${k.n}</b><span class="pp">${eurI(k.p)} <small>+ IVA · ${k.d}</small></span><span class="go">Encomendar</span></button>`).join('')}
+document.querySelectorAll('[data-pkbar] .pkb').forEach(e=>e.innerHTML=pkBtns());
+function orderPk(id){RSEL=id;location.hash='relatorios';setTimeout(()=>{$('#rForm').hidden=false;$('#rDone').hidden=true;renderPk();$('#rForm').scrollIntoView({behavior:'smooth',block:'start'})},120)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(!b)return;e.preventDefault();if(b.closest('#bot'))$('#bot').classList.remove('on');orderPk(b.dataset.order)});
+function bPk(t){bSay(t||'Pode encomendar já um relatório assinado por um arquitecto:');const d=document.createElement('div');d.className='pkb';d.innerHTML=pkBtns(true);bM().appendChild(d);bM().scrollTop=1e6}
 /* CONTACTO */
 $('#kForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#kName').value.trim();if(!n)return;const R=rgpdRead(e.target.querySelector('.rgpd'));if(!R.rgpd.contacto){toast('Para responder precisamos da sua autorização para tratar os dados');return}
  addLead({nome:n,cont:$('#kCont').value.trim(),...leadSrc('Formulário de contacto'),pedido:`${$('#kType').value}${$('#kLoc').value?' · '+$('#kLoc').value:''}${$('#kText').value.trim()?' · '+$('#kText').value.trim().slice(0,120):''}`,...R});e.target.reset();renderAtelier();location.hash='atelier';toast('Pedido recebido. Entrou no CRM como novo contacto')});
@@ -2682,7 +2697,7 @@ renderAll();renderAnalise();initReal();route();window.addEventListener('hashchan
 }
 
 /* Actualização automática da app instalada no iPhone: se o servidor tiver uma versão nova, recarrega. */
-const APPV='2026-12-06-rel2';
+const APPV='2026-12-06-pk1';
 (function(){if(!/^https?:/.test(location.protocol))return;const k='a405_upd';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 </script>
 </body>
