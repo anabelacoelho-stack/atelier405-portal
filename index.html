@@ -1165,6 +1165,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         </div>
         <div id="anReal" hidden>
           <div class="antools"><input type="text" id="anQ" placeholder="Procurar morada ou local" style="flex:1 1 240px"><button class="btn ghost" id="anQB">Procurar</button></div>
+          <div class="antools" id="anDrawBar"><button class="btn acc" id="rmDraw">Desenhar o terreno</button><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir terreno</button><span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
           <div id="anLmap" style="height:460px;border-radius:12px;border:1px solid var(--line)"></div>
           <ul class="note anhelp"><li><b>Polígono:</b> toque em cada canto do terreno e no primeiro ponto para fechar</li><li><b>Rectângulo:</b> arraste de um canto ao oposto</li><li><b>Editar:</b> arraste os vértices para acertar os limites</li><li><b>Mover:</b> arraste o terreno inteiro</li><li><b>Apagar:</b> toque no terreno para o remover</li><li>O ícone no canto superior direito muda o fundo e liga camadas</li></ul>
           <details style="margin-top:6px"><summary class="note">Juntar uma camada WMS (por exemplo o PDM do SNIT ou do geoportal da câmara)</summary>
@@ -1200,7 +1201,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <label><input type="checkbox" value="pis" checked> Legalizar a piscina</label>
           <label><input type="checkbox" value="anx" checked> Legalizar o anexo</label>
           <label><input type="checkbox" value="nova"> Construir piscina nova</label>
-          <label><input type="checkbox" value="casa"> Demolir e construir casa nova</label>
+          <label><input type="checkbox" value="casa"> Construir casa nova (ou demolir e reconstruir)</label>
         </div>
         <label style="display:block;margin-top:10px">Descreva por palavras suas<br><textarea id="anTxt">Queremos aumentar a sala para o jardim e fechar o alpendre. A piscina e o anexo já estavam feitos quando comprámos a casa.</textarea></label>
       </div>
@@ -1834,7 +1835,8 @@ function renderAnRep(){const L=AN.loc,P=L.par;if(!AN.poly){$('#anRep').innerHTML
  else if(L.cls==='lot'){abcMax=P.abcLot;impMax=P.impLot;capTxt=`Quadro do alvará: até ${P.abcLot} m² de construção e ${P.impLot} m² de implantação no lote.`}
  else {abcMax=P.abcRus;impMax=P.abcRus;capTxt=`Solo rústico: ampliação da habitação existente até ${P.abcRus} m² no total, fora de REN e RAN.`}
  const used=abc+anx,disp=Math.max(0,abcMax-used);
- let h=`<h3>Enquadramento</h3><dl><dt>Concelho</dt><dd>${esc(L.mun)}</dd><dt>PDM</dt><dd>${esc(L.cat)}</dd><dt>Condicionantes</dt><dd>${L.cons.length?L.cons.map(k=>esc(k.t)).join('<br>'):'Nenhuma no terreno'}</dd><dt>Geologia</dt><dd>${esc(L.geo)} <span class="note">(LNEG 1:100 000)</span></dd><dt>Área</dt><dd>${m2(tot)} registada · ${m2(drawn)} desenhada</dd></dl>`;
+ const A=AN.real?(AN.auto||{}):null;
+ let h=`<h3>Enquadramento</h3><dl><dt>Concelho</dt><dd>${esc(A?(A.mun||'A identificar…'):L.mun)}${A&&A.fr?' · '+esc(A.fr):''}</dd><dt>PDM</dt><dd>${esc(L.cat)}${A?`<br><a href="${(AN_GEO[A.mun]||['https://snit-sgt.dgterritorio.gov.pt/igt'])[0]}" target="_blank" rel="noopener" style="color:var(--acc)">Confirmar a classe de solo no geoportal</a>`:''}</dd><dt>Condicionantes</dt><dd>${A?esc(A.prot||'A consultar ICNF…')+'<br><span class="note">REN e RAN: confirmar no SNIT (ainda não automático)</span>':(L.cons.length?L.cons.map(k=>esc(k.t)).join('<br>'):'Nenhuma no terreno')}</dd><dt>Geologia</dt><dd>${esc(A?(A.geo||'A consultar LNEG…'):L.geo)} <span class="note">(LNEG 1:100 000)</span></dd><dt>Área</dt><dd>${m2(tot)} registada · ${m2(drawn)} desenhada</dd></dl>`;
  if(tot&&Math.abs(drawn-tot)/tot>.1)h+=vv('warn','A área desenhada difere mais de 10% da registada','Pode ser o desenho ou o registo. Antes do projecto é preciso levantamento topográfico, e talvez rectificação de áreas.');
  h+=`<h3>Capacidade construtiva</h3><dl><dt>Construção máxima</dt><dd>${m2(abcMax)}</dd><dt>Já existe</dt><dd>${m2(used)} (casa ${m2(abc)} + anexo ${m2(anx)})</dd><dt>Ainda disponível</dt><dd><b>${m2(disp)}</b></dd><dt>Implantação máxima</dt><dd>${m2(impMax)}</dd><dt>Mancha possível</dt><dd>${m2(manA)} no mapa, já sem afastamentos${L.cons.length?' e condicionantes':''}</dd></dl><p class="note" style="margin-top:6px">${esc(capTxt)} ${esc(P.src)}</p>`;
  h+=`<h3>O que pretende</h3>`;let proc=new Set();
@@ -1847,8 +1849,8 @@ function renderAnRep(){const L=AN.loc,P=L.par;if(!AN.poly){$('#anRep').innerHTML
  if(W.has('anx')){const k=hit(L.anx);if(k)h+=vv('no','Legalizar o anexo: em regra não é possível',`Está em ${esc(k.t.split(' · ')[0])}.`);
   else{const ok=used<=abcMax;h+=vv(ok?'ok':'no',ok?'Legalizar o anexo: cabe nos índices':'Legalizar o anexo: excede os índices',`O anexo (${m2(anx)}) conta para a área de construção.${ok?'':' Pode ser preciso demolir parte.'}`)}proc.add('leg')}
  if(W.has('nova'))h+=vv(manA>=40?'ok':'warn','Piscina nova',manA>=40?'Há área livre na mancha verde. Fica sujeita aos afastamentos e à impermeabilização máxima.':'A mancha disponível é pequena. É preciso estudo de implantação.');
- if(W.has('casa')){if(L.cls==='rus')h+=vv('no','Demolir e construir casa nova: muito restrito','Em solo rústico, a construção nova depende da parcela mínima e das regras do PDM e do PROT Algarve. Pode perder-se a área existente. Pedir PIP antes de decidir.');
-  else h+=vv('ok','Demolir e construir casa nova: viável em princípio',`Até ${m2(abcMax)} de construção e ${m2(impMax)} de implantação, dentro da mancha verde.`);proc.add(L.cls==='lot'?'cp':'pip')}
+ if(W.has('casa')){if(L.cls==='rus')h+=vv('no','Casa nova: muito restrita em solo rústico','Em solo rústico, a construção nova depende da parcela mínima e das regras do PDM e do PROT Algarve. Pode perder-se a área existente. Pedir PIP antes de decidir.');
+  else h+=vv('ok','Casa nova: viável em princípio',`Até ${m2(abcMax)} de construção e ${m2(impMax)} de implantação, dentro da mancha verde.`);proc.add(L.cls==='lot'?'cp':'pip')}
  const PR={lic:'Licença (art. 4.º n.º 2 do RJUE), ou primeiro um PIP qualificado para ter a resposta da câmara por escrito.',cp:'Comunicação prévia (art. 4.º n.º 4): o lote tem alvará de loteamento com parâmetros definidos.',leg:'Legalização (art. 102.º-A): levantamento do existente, comparação com o processo camarário e projecto de legalização.',pip:'PIP qualificado (art. 14.º n.º 2) para fixar a solução antes de investir no projecto.'};
  if(L.cons.some(k=>k.t.startsWith('POC')))proc.add('apa');PR.apa='Parecer da APA por estar junto à faixa de salvaguarda da orla costeira.';
  if(L.cons.some(k=>/REN|RAN/.test(k.t)))proc.add('ccdr');PR.ccdr='Se a obra tocar a REN ou a RAN: comunicação à CCDR Algarve ou parecer da entidade regional da RAN.';
@@ -1906,7 +1908,7 @@ function rmFromPoly(){if(!RM.map)return;if(!AN.poly){if(RM.parcel){RM.map.remove
  RM.parcel.on('pm:edit',()=>rmSet(RM.parcel.getLatLngs()[0]));RM.parcel.on('pm:dragend',()=>rmSet(RM.parcel.getLatLngs()[0]));}
 function rmSet(lls){const c=lls.reduce((a,l)=>[a[0]+l.lat/lls.length,a[1]+l.lng/lls.length],[0,0]);RM.o=c;SC=5;
  if(AN.loc.id!=='own')anOwn();AN.img=null;AN.draw=null;AN.poly=lls.map(l=>{const[x,y]=toM(l,c);return[Math.round((400+x*SC)*100)/100,Math.round((250+y*SC)*100)/100]});
- $('#fTot').value=Math.round(Math.abs(pArea(AN.poly))/SC/SC);renderAnMap();renderAnRep();rmFromPoly();
+ $('#fTot').value=Math.round(Math.abs(pArea(AN.poly))/SC/SC);$('#fImp').value=0;$('#fAbc').value=0;$('#fAno').value='';$('#fPis').value=0;$('#fAnx').value=0;document.querySelectorAll('#anWant input[type=checkbox]').forEach(i=>i.checked=['casa','nova'].includes(i.value));renderAnMap();renderAnRep();rmFromPoly();rmAuto(c);
  $('#anHint').textContent=`Terreno desenhado no mapa: ${lls.length} vértices, centro em ${c[0].toFixed(5)}, ${c[1].toFixed(5)}.`}
 function initReal(){if(!window.L||!$('#anLmap'))return;let done=false;const go=()=>{if(!done){done=true;initReal2()}};
  ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/0/0/0','https://ortos.dgterritorio.gov.pt/wms/ortosat2023?service=WMS&request=GetMap&version=1.1.1&layers=ortoSat2023-CorVerdadeira&styles=&srs=EPSG:3857&bbox=-894000,4446000,-893000,4447000&width=64&height=64&format=image/jpeg','https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/0/0/0'].forEach(u=>{const pr=new Image();pr.onload=go;pr.src=u});
@@ -1920,10 +1922,11 @@ function initReal2(){
  esri.addTo(m);
  const ov={};
  ov['Limites administrativos (CAOP, DGT)']=L.tileLayer.wms('https://mapas.dgterritorio.pt/ows/caop/continente',{layers:'Concelhos',format:'image/png',transparent:true});
+ if(L.esri)ov['Geologia do Algarve 1:100 000 (LNEG)']=L.esri.dynamicMapLayer({url:'https://sig.lneg.pt/server/rest/services/CGP100k_Algarve/MapServer',opacity:.55});
  if(L.esri)ov['Áreas protegidas, planos de ordenamento (ICNF)']=L.esri.dynamicMapLayer({url:'https://sigservices.icnf.pt/server/rest/services/BDG/POAP/MapServer',opacity:.6});
  RM.ctl=L.control.layers({'Satélite (Esri)':esri,'Ortofotomapa satélite DGT 2023':dgt,'Mapa de ruas (Esri)':osm},ov,{collapsed:innerWidth<700,position:'topright'}).addTo(m);
  L.control.scale({imperial:false}).addTo(m);
- AN.real=true;AN.poly=null;anOwn();$('#anArea').textContent='';document.querySelector('.anleg').hidden=true;renderAnRep();$('#anLoc').options[0]&&[...$('#anLoc').options].forEach(o=>o.textContent=o.textContent.replace('Exemplo:','Regras de exemplo:'));
+ AN.real=true;AN.poly=null;anOwn();rdInit();$('#anArea').textContent='';document.querySelector('.anleg').hidden=true;renderAnRep();$('#anLoc').options[0]&&[...$('#anLoc').options].forEach(o=>o.textContent=o.textContent.replace('Exemplo:','Regras de exemplo:'));
  if(m.pm){m.pm.setLang('pt_pt');m.pm.setGlobalOptions({pinning:false,snappable:true,allowSelfIntersection:false});m.pm.addControls({position:'topleft',drawMarker:false,drawCircleMarker:false,drawPolyline:false,drawCircle:false,drawText:false,drawRectangle:true,drawPolygon:true,editMode:true,dragMode:true,removalMode:true,cutPolygon:false,rotateMode:false,oneBlock:false});
   m.on('pm:remove',e=>{if(e.layer===RM.parcel){RM.parcel=null;if(RM.mancha){m.removeLayer(RM.mancha);RM.mancha=null}AN.poly=null;renderAnRep();$('#anArea').textContent='';$('#anHint').textContent='Terreno apagado. Desenhe outro com o botão de polígono.'}});
   m.on('pm:create',e=>{if(RM.parcel)m.removeLayer(RM.parcel);m.removeLayer(e.layer);rmSet(e.layer.getLatLngs()[0])});}
@@ -1932,6 +1935,28 @@ function initReal2(){
  $('#anWb').addEventListener('click',()=>{const u=$('#anWu').value.trim(),l=$('#anWl').value.trim();if(!u||!l)return;const w=L.tileLayer.wms(u.split('?')[0],{layers:l,format:'image/png',transparent:true,opacity:.65}).addTo(m);RM.ctl.addOverlay(w,l);toast('Camada adicionada')});
  setTimeout(()=>m.invalidateSize(),200);}
 function rmSearch(){const q=$('#anQ').value.trim();if(!q)return;fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&q='+encodeURIComponent(q)).then(r=>r.json()).then(j=>{if(j[0])RM.map.setView([+j[0].lat,+j[0].lon],18);else toast('Morada não encontrada')}).catch(()=>toast('Pesquisa indisponível'))}
+
+/* desenho por toques (mais fiável no iPhone) e leitura automática do local */
+const RD={on:false,pts:[],line:null,dots:null};
+function rdShow(){if(RD.line)RM.map.removeLayer(RD.line);if(RD.dots)RM.map.removeLayer(RD.dots);
+ RD.line=L.polyline(RD.pts.concat(RD.pts.length>2?[RD.pts[0]]:[]),{color:'#ffcc00',weight:3,dashArray:'4 4',pmIgnore:true}).addTo(RM.map);
+ RD.dots=L.layerGroup(RD.pts.map(p=>L.circleMarker(p,{radius:7,color:'#ffcc00',fillOpacity:1,pmIgnore:true}))).addTo(RM.map);
+ $('#rmUndo').hidden=!RD.pts.length;$('#rmDone').hidden=RD.pts.length<3;$('#rmMsg').textContent=RD.pts.length<3?`Toque nos cantos do terreno (${RD.pts.length} marcados).`:`${RD.pts.length} cantos. Carregue em Concluir terreno quando acabar.`}
+function rdStop(){RD.on=false;RD.pts=[];if(RD.line)RM.map.removeLayer(RD.line);if(RD.dots)RM.map.removeLayer(RD.dots);RD.line=RD.dots=null;$('#rmUndo').hidden=$('#rmDone').hidden=true;$('#rmDraw').textContent='Desenhar o terreno';RM.map.getContainer().style.cursor=''}
+function rdInit(){const m=RM.map;
+ m.on('click',e=>{if(!RD.on)return;RD.pts.push(e.latlng);rdShow()});
+ $('#rmDraw').addEventListener('click',()=>{if(RD.on){rdStop();$('#rmMsg').textContent='Desenho cancelado.';return}RD.on=true;RD.pts=[];$('#rmDraw').textContent='Cancelar';m.getContainer().style.cursor='crosshair';rdShow()});
+ $('#rmUndo').addEventListener('click',()=>{RD.pts.pop();rdShow()});
+ $('#rmDone').addEventListener('click',()=>{if(RD.pts.length<3)return;const p=RD.pts.slice();rdStop();if(RM.parcel){m.removeLayer(RM.parcel);RM.parcel=null}rmSet(p);$('#rmMsg').textContent='Terreno desenhado. Pode acertar os cantos com o botão Editar do mapa.';$('#anRep').scrollIntoView({behavior:'smooth',block:'start'})});}
+function rmAuto(c){AN.auto={};renderAnRep();const[lat,lon]=c;
+ fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=14&accept-language=pt&lat=${lat}&lon=${lon}`).then(r=>r.json()).then(j=>{const a=j.address||{};const cand=[a.municipality,a.county,a.city,a.town].filter(Boolean).map(x=>x.replace(/^Município de /,''));
+  const mun=MUN.map(r=>r[0]).find(n=>cand.some(c=>c.toLowerCase()===n.toLowerCase()))||cand[0]||'';AN.auto.mun=mun;AN.auto.fr=a.village||a.suburb||a.town||'';
+  if(MUN.some(r=>r[0]===mun)){$('#anMun').value=mun;anGeoLink()}renderAnRep()}).catch(()=>{AN.auto.mun='Não foi possível identificar';renderAnRep()});
+ const idf=(svc,cb,fail)=>{const d=.002,ext=[lon-d,lat-d,lon+d,lat+d].join(',');fetch(`https://${svc}/identify?geometry=${lon},${lat}&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=3&mapExtent=${ext}&imageDisplay=400,400,96&returnGeometry=false&f=json`).then(r=>r.json()).then(j=>cb(j.results||[])).catch(fail)};
+ const txt=at=>{const v=Object.entries(at||{}).filter(([k,v])=>typeof v==='string'&&v.length>3&&!/^(null|shape|objectid)/i.test(k)&&!/^[\d.,\s-]+$/.test(v)).sort((a,b)=>b[1].length-a[1].length);return v.length?v[0][1]:''};
+ idf('sig.lneg.pt/server/rest/services/CGP100k_Algarve/MapServer',rs=>{AN.auto.geo=rs.length?[...new Set(rs.map(r=>txt(r.attributes)).filter(Boolean))].slice(0,2).join(' · ')||rs[0].layerName:'Fora da carta do Algarve';renderAnRep()},()=>{AN.auto.geo='Serviço do LNEG indisponível neste momento';renderAnRep()});
+ idf('sigservices.icnf.pt/server/rest/services/BDG/POAP/MapServer',rs=>{AN.auto.prot=rs.length?'Área protegida: '+[...new Set(rs.map(r=>txt(r.attributes)||r.layerName))].slice(0,3).join(' · '):'Fora de áreas protegidas (ICNF)';renderAnRep()},()=>{AN.auto.prot='Serviço do ICNF indisponível neste momento';renderAnRep()});
+}
 let anK=null;
 $('#anDocs').addEventListener('click',e=>{const k=e.target.dataset.and;if(k){anK=k;$('#anFile').click()}});
 $('#anFile').addEventListener('change',e=>{const fs=[...e.target.files];if(!fs.length||!anK)return;AN.docs[anK]=fs.map(f=>f.name).join(', ');e.target.value='';if(anK==='cad'||anK==='crp'){anFill();toast('Documento lido: áreas e ano preenchidos')}anK=null;anDocsRender();renderAnRep()});
