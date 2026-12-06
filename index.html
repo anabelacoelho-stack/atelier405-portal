@@ -221,6 +221,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .anleg2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:8px}.anleg2 figure{margin:0;font-size:12.5px;color:var(--mute)}.anleg2 img{display:block;max-width:220px;max-height:260px;background:#fff;border:1px solid var(--line);border-radius:6px}
 .zx{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;padding:0 0 0 6px}.ztip{background:rgba(255,255,255,.85);border:0;box-shadow:none;font-weight:700;font-size:12px}
 #pdfHead,#pdfRules{display:none}
+#pdfView{position:fixed;inset:0;z-index:9999;background:#e9e9e6;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 40px}
+#pdfView .pvbar{position:sticky;top:0;z-index:2;background:#141414;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#pdfView .pvbar .btn.ghost{color:#fff;border-color:#fff6}#pdfView .pvhelp{flex-basis:100%;margin:2px 0 0;font-size:12px;opacity:.8}
+#pdfView .pvpage{background:#fff;margin:14px auto;padding:18px;max-width:760px;box-shadow:0 2px 14px #0002}#pdfView .pdfbox{width:auto;max-width:720px}
+body.pvon{overflow:hidden}
+@media print{body.pvon>*:not(#pdfView){display:none!important}body.pvon #pdfView,body.pvon #pdfView *{visibility:visible!important}body.pvon #pdfView{position:static;overflow:visible;background:#fff;padding:0}body.pvon .pvbar{display:none!important}body.pvon #pdfView .pvpage{box-shadow:none;margin:0;padding:0;max-width:none}body.pvon{overflow:visible}}
 .pdfbox{width:720px;margin:0;background:#fff;color:#141414;font:12px/1.45 Inter,system-ui,sans-serif;padding:0}.pdfbox h3{font-size:15px;margin:12px 0 4px}.pdfbox dl{display:grid;grid-template-columns:34% 66%;gap:2px 8px;margin:0}.pdfbox dd{margin:0}.pdfbox .minis{grid-template-columns:repeat(4,1fr)}.pdfbox .phs{grid-template-columns:repeat(3,1fr)}.pdfbox .vv{border-left:3px solid #999;padding:4px 8px;margin:5px 0}.pdfbox .vv b{display:block}.pdfbox .vv.ok{border-color:#2f8f4e}.pdfbox .vv.warn{border-color:#d08b00}.pdfbox .vv.no{border-color:#c0392b}.pdfbox table{width:100%;border-collapse:collapse}.pdfbox h2{font-size:18px}
 .ansteps{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.5}.ansteps li{margin:2px 0}
 .offt{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.offt td,.offt th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}.offt td:first-child{width:38%;color:var(--mute)}.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.phs figure{margin:0}.phs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--line)}.phs figcaption{font-size:11.5px}.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.mini{margin:0}.mini svg{width:100%;border:1px solid var(--line);border-radius:6px;display:block}.mini figcaption{font-size:11.5px;line-height:1.35;margin-top:3px}.ml span{display:block}.ml i{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:middle}@media(max-width:600px){.minis{grid-template-columns:repeat(2,1fr)}}
@@ -1206,7 +1212,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="antools"><input type="text" id="anQ" placeholder="Morada, local ou coordenadas (37.107, -8.049)" style="flex:1 1 240px"><button class="btn ghost" id="anQB">Procurar</button><button class="btn ghost" id="anGeoB">Estou aqui</button></div>
           <p class="note" id="cadMsg" style="margin:4px 0 8px">Aproxime o mapa para ver o cadastro.</p>
           <div class="antools"><button class="btn acc" id="anGo" disabled>Começar análise</button></div>
-          <div class="antools" id="anDrawBar"><button class="btn ghost" id="rmDraw">Desenhar à mão</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="zType" aria-label="Tipo de zona" style="min-height:44px"><option>RAN</option><option>REN</option><option>Outra condicionante</option></select><button class="btn ghost" id="zDrawB">Marcar zona</button></span><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir</button><button class="btn ghost" id="rmEdit" hidden>Acertar cantos</button><button class="btn ghost" id="rmClear">Limpar e recomeçar</button><button class="chip" id="rmInfo" aria-pressed="false">Consultar ponto</button><span class="note" style="opacity:.6">versão 6 dez, 12:45</span> <span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
+          <div class="antools" id="anDrawBar"><button class="btn ghost" id="rmDraw">Desenhar à mão</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="zType" aria-label="Tipo de zona" style="min-height:44px"><option>RAN</option><option>REN</option><option>Outra condicionante</option></select><button class="btn ghost" id="zDrawB">Marcar zona</button></span><button class="btn ghost" id="rmUndo" hidden>Anular último ponto</button><button class="btn acc" id="rmDone" hidden>Concluir</button><button class="btn ghost" id="rmEdit" hidden>Acertar cantos</button><button class="btn ghost" id="rmClear">Limpar e recomeçar</button><button class="chip" id="rmInfo" aria-pressed="false">Consultar ponto</button><span class="note" style="opacity:.6">versão 6 dez, 11:55 (PDF iPhone)</span> <span class="note" id="rmMsg">Procure a morada, carregue em Desenhar e toque nos cantos do terreno.</span></div>
           <div id="zList" class="antools"></div>
           <div id="anLmap" style="height:460px;border-radius:12px;border:1px solid var(--line)"></div>
           <div id="anLegend" class="anleg2"></div>
@@ -2166,14 +2172,27 @@ function rmAuto(c){AN.auto={};renderAnRep();const[lat,lon]=c;rmCrus(lat,lon);
 
 $('#anCons').addEventListener('change',renderAnRep);
 const H2P='https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js';
-function anPdfMake(){const b=$('#anPdf');const t0=b.textContent;b.textContent='A preparar o PDF…';b.disabled=true;const done=()=>{b.textContent=t0;b.disabled=false};
- const go=()=>{const box=document.createElement('div');box.className='pdfbox';const head=document.getElementById('pdfHead'),rules=document.getElementById('pdfRules');
-  box.innerHTML=(head?head.innerHTML:'')+'<div class="pdfrep">'+$('#anRep').innerHTML+'</div>'+(rules?rules.innerHTML:'');box.querySelectorAll('button,.zx').forEach(x=>x.remove());box.querySelectorAll('.mini svg').forEach(sv=>{sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width','300');sv.setAttribute('height','300');const im=document.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv.outerHTML);im.style.cssText='width:100%;border:1px solid #ddd;border-radius:6px';sv.replaceWith(im)});box.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
-  const sy=window.scrollY;window.scrollTo(0,0);const ref=(AN.cad&&AN.cad.ref)||'terreno';const fn=`Analise-${String((AN.auto&&AN.auto.mun)||'terreno').replace(/\W+/g,'')}-${ref}.pdf`;
-  html2pdf().set({margin:[10,10,12,10],filename:fn,image:{type:'jpeg',quality:.9},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0,x:0,y:0,windowWidth:720,width:720},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.vv','tr','figure','h3','.mini','dl']}}).from(box).outputPdf('blob').then(bl=>{window.scrollTo(0,sy);done();
-   const file=new File([bl],fn,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Análise de terreno'}).catch(()=>{})}else{const u=URL.createObjectURL(bl);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>window.open(u,'_blank'),300)}
-   toast('PDF pronto')}).catch(e=>{window.scrollTo(0,sy);done();toast('Não consegui gerar o PDF. A abrir a impressão.');try{window.print()}catch(x){}})};
- if(window.html2pdf)go();else{const sc=document.createElement('script');sc.src=H2P;sc.onload=go;sc.onerror=()=>{done();toast('Sem ligação ao gerador de PDF. A abrir a impressão.');try{window.print()}catch(x){}};document.head.appendChild(sc)}}
+function pdfBuild(){const box=document.createElement('div');box.className='pdfbox';const head=document.getElementById('pdfHead'),rules=document.getElementById('pdfRules');
+ box.innerHTML=(head?head.innerHTML:'')+'<div class="pdfrep">'+$('#anRep').innerHTML+'</div>'+(rules?rules.innerHTML:'');box.querySelectorAll('button,.zx').forEach(x=>x.remove());box.querySelectorAll('.mini svg').forEach(sv=>{sv.setAttribute('xmlns','http://www.w3.org/2000/svg');sv.setAttribute('width','300');sv.setAttribute('height','300');const im=document.createElement('img');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv.outerHTML);im.style.cssText='width:100%;border:1px solid #ddd;border-radius:6px';sv.replaceWith(im)});box.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));return box}
+function pdfName(){const ref=(AN.cad&&AN.cad.ref)||'terreno';return `Analise-${String((AN.auto&&AN.auto.mun)||'terreno').normalize('NFD').replace(/[^\w]+/g,'')}-${String(ref).replace(/[^\w-]+/g,'')}.pdf`}
+/* Vista de relatório: funciona no iPhone (Safari e app no ecrã principal).
+   1) mostra o relatório num ecrã próprio; 2) prepara o PDF em segundo plano;
+   3) "Guardar PDF" chama a partilha no próprio toque (o iOS exige-o); 4) "Imprimir" abre a impressão, que também guarda em PDF. */
+function anPdfMake(){let v=document.getElementById('pdfView');if(v)v.remove();
+ v=document.createElement('div');v.id='pdfView';v.innerHTML='<div class="pvbar"><button class="btn acc" id="pvSave" disabled>A preparar o PDF…</button><button class="btn ghost" id="pvPrint">Imprimir ou guardar</button><button class="btn ghost" id="pvClose">Fechar</button><p class="pvhelp">No iPhone: toque em <b>Guardar PDF</b> e escolha <b>Guardar em Ficheiros</b>, Mail ou WhatsApp. Em alternativa, <b>Imprimir ou guardar</b> abre a impressão; aí toque em Partilhar para guardar o PDF.</p></div><div class="pvpage"></div>';
+ document.body.appendChild(v);document.body.classList.add('pvon');v.querySelector('.pvpage').appendChild(pdfBuild());v.scrollTop=0;
+ const fn=pdfName();let file=null,url=null;const sv=v.querySelector('#pvSave');
+ const close=()=>{v.remove();document.body.classList.remove('pvon');if(url)URL.revokeObjectURL(url)};
+ v.querySelector('#pvClose').onclick=close;
+ v.querySelector('#pvPrint').onclick=()=>{try{window.print()}catch(e){toast('A impressão não está disponível neste navegador')}};
+ sv.onclick=()=>{if(!file)return;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Análise de terreno'}).catch(e=>{if(e&&e.name!=='AbortError'){window.open(url,'_blank')||(location.href=url)}});return}
+  const a=document.createElement('a');a.href=url;a.download=fn;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+ const fail=()=>{sv.textContent='Use Imprimir ou guardar';toast('Não consegui gerar o ficheiro. Use Imprimir ou guardar.')};
+ const go=()=>{const box=pdfBuild();const sy=window.scrollY;window.scrollTo(0,0);
+  html2pdf().set({margin:[10,10,12,10],filename:fn,image:{type:'jpeg',quality:.88},html2canvas:{scale:/iP(hone|ad|od)/.test(navigator.userAgent)?1.5:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0,x:0,y:0,windowWidth:720,width:720},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.vv','tr','figure','h3','.mini','dl']}}).from(box).outputPdf('blob').then(bl=>{window.scrollTo(0,sy);
+   file=new File([bl],fn,{type:'application/pdf'});url=URL.createObjectURL(bl);sv.disabled=false;sv.textContent='Guardar PDF';window.__pdfReady=bl.size}).catch(e=>{window.scrollTo(0,sy);fail()})};
+ if(window.html2pdf)setTimeout(go,50);else{const sc=document.createElement('script');sc.src=H2P;sc.onload=go;sc.onerror=fail;document.head.appendChild(sc)}}
 $('#anPdf').addEventListener('click',()=>{if(!AN.poly){toast('Desenhe primeiro o terreno');return}
  const A=AN.auto||{},L0=AN.loc,P=L0.par,d=new Date().toLocaleDateString('pt-PT',{day:'numeric',month:'long',year:'numeric'});
  const c=RM.o?`${RM.o[0].toFixed(5)}, ${RM.o[1].toFixed(5)}`:'';
@@ -2324,6 +2343,10 @@ function route(){const v=(location.hash||'#projectos').slice(1);let id=document.
  window.scrollTo(0,0)}
 renderAll();renderAnalise();initReal();route();window.addEventListener('hashchange',route);window.addEventListener('hashchange',()=>{if(RM.map&&location.hash==='#analise')setTimeout(()=>RM.map.invalidateSize(),60)});
 }
+
+/* Actualização automática da app instalada no iPhone: se o servidor tiver uma versão nova, recarrega. */
+const APPV='2026-12-06-pdf2';
+(function(){if(!/^https?:/.test(location.protocol))return;const k='a405_upd';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 </script>
 </body>
 </html>
