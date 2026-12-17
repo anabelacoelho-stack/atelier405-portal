@@ -1214,7 +1214,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <p style="margin-top:10px;color:var(--mute)">O que muda nas regras e o que isso significa para os seus projectos.</p>
   <div class="filters" id="lFilters"></div>
   <ul class="rows" id="lList"></ul>
-  <p class="note" style="margin-top:12px">Textos escritos a partir das fontes indicadas, verificadas a 5 de dezembro de 2026. Não substituem aconselhamento jurídico ou fiscal.</p>
+  <p class="note" style="margin-top:12px">Textos escritos a partir das fontes indicadas, verificadas a 17 de dezembro de 2026. Não substituem aconselhamento jurídico ou fiscal.</p>
   <h2 style="margin-top:44px" id="biblioteca">Biblioteca: legislação e planos em vigor no Algarve</h2>
   <p class="lede">Ligações para as versões consolidadas no Diário da República (o texto com todas as alterações), para os planos regionais e para o PDM e o urbanismo de cada um dos 16 concelhos.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><input type="text" id="bQ" placeholder="Procurar: REN, piscina, Loulé, acessibilidades…" aria-label="Procurar na biblioteca" style="flex:1 1 280px"></div>
@@ -1222,7 +1222,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <h3 style="margin-top:28px;font-size:20px">PDM e urbanismo dos 16 concelhos</h3>
   <p class="note" style="margin:6px 0 10px">A referência oficial, com todas as alterações, correcções e suspensões de cada PDM, é o <a href="https://snit-sgt.dgterritorio.gov.pt/igt" style="color:var(--acc)">SNIT da Direcção-Geral do Território</a>. As páginas das câmaras têm o regulamento e as plantas para consulta.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Concelho</th><th>PDM</th><th>Urbanismo e loteamentos</th><th>Situação</th></tr></thead><tbody id="bMun"></tbody></table></div>
-  <p class="note" style="margin-top:10px">Ligações confirmadas a 5 de dezembro de 2026: abertas directamente ou encontradas no índice de pesquisa no próprio site da câmara. Os sites do Diário da República e de algumas câmaras não deixam ler a página automaticamente; essas ligações vêm do índice do próprio site.</p>
+  <p class="note" style="margin-top:10px">Situação dos PDM revista a 17 de dezembro de 2026. Ligações confirmadas a 5 de dezembro de 2026: abertas directamente ou encontradas no índice de pesquisa no próprio site da câmara. Os sites do Diário da República e de algumas câmaras não deixam ler a página automaticamente; essas ligações vêm do índice do próprio site.</p>
 </div></section>
 
 <!-- LEGALIZACAO -->
@@ -1883,6 +1883,34 @@ $('#v-atelier').addEventListener('click',e=>{const t=e.target;
 
 /* LEGISLAÇÃO */
 const LEX=[
+ {c:'Legislação',r:'Nacional',d:'16 dez 2026',t:'Código da Construção: Governo quer aprovar a primeira fase em janeiro',
+  x:'O ministro das Infraestruturas e Habitação anunciou no Parlamento que em janeiro o Governo aprova a primeira fase do Código da Construção, junto com um novo Código da Mediação Imobiliária e um diploma sobre cooperativas. O código vai reunir num só texto regras hoje espalhadas por centenas de diplomas, incluindo o RJUE e o RGEU, e tratar seguros de responsabilidade civil, cadernos de encargos, revisão de projectos e reabilitação sísmica.',
+  m:'Ainda é um anúncio: até o diploma ser publicado, o RGEU e as regras técnicas actuais continuam a aplicar-se. Quando sair, revemos os projectos em curso e dizemos-lhe se algum é afectado.',
+  src:[['idealista/news, 17 dez 2026','https://www.idealista.pt/news/imobiliario/habitacao/2026/12/17/79618-governo-aprova-novos-codigos-da-construcao-e-mediacao-imobiliaria-em-janeiro']]},
+ {c:'Incentivos fiscais',r:'Nacional',d:'15 dez 2026',t:'Orçamento de 2027 aprovado: isenção de mais-valias e IMT zero no terreno para jovens que constroem',
+  x:'O Parlamento aprovou o Orçamento do Estado para 2027, que seguiu para o Presidente da República a 15 de dezembro (tem 20 dias para promulgar). Na habitação: isenção de IRS sobre as mais-valias da venda de casas que não são habitação própria, se o comprador a usar como habitação própria e permanente ou a arrendar a renda acessível (total até 300 mil euros, 25% do ganho entre 300 e 500 mil, de 2027 a 2029); garantia pública e isenção de IMT na compra do terreno para jovens até 35 anos que construam a primeira habitação, incluindo construção modular; fim da taxa de IRS de 10% para rendas até 2300 euros.',
+  m:'Só vale depois de promulgado e publicado, previsto para 1 de janeiro de 2027. Para clientes jovens que compram terreno para construir, a isenção de IMT pode pesar na decisão de compra: confirmamos o enquadramento antes da escritura.',
+  src:[['Diário de Notícias, 15 dez 2026','https://www.dn.pt/política/oe2027-j-seguiu-para-belm-e-presidente-da-repblica-tem-20-dias-para-promulgar'],['Jornal Económico, 23 nov 2026','https://jornaleconomico.sapo.pt/noticias/entre-coligacoes-e-derrotas-as-propostas-para-a-habitacao-aprovadas-no-oe2027/']]},
+ {c:'Legislação',r:'Nacional',d:'11 dez 2026',t:'Eurocódigos estruturais passam a ser obrigatórios, também na reabilitação',
+  x:'O Conselho de Ministros aprovou um decreto-lei que obriga a usar os Eurocódigos Estruturais nos projectos de estruturas de edifícios, pontes e outras obras, novas ou de reabilitação. Substitui regulamentos com mais de 40 anos. O número do diploma e a data de entrada em vigor ainda não foram publicados.',
+  m:'Os projectos de estabilidade que coordenamos já usam os Eurocódigos. Na reabilitação de casas antigas pode aumentar o reforço estrutural exigido, por isso avaliamos a estrutura existente logo no estudo prévio.',
+  src:[['Governo, comunicado do Conselho de Ministros de 11 dez 2026','https://portugal.gov.pt/gc25/governo/comunicados-do-conselho-de-ministros/comunicado-do-conselho-de-ministro-de-11-de-dezembro-de-2026'],['Governo, notícia','https://portugal.gov.pt/gc25/comunicacao/noticias/novas-regras-reforcam-seguranca-na-construcao-de-edificios-e-infraestruturas']]},
+ {c:'PDM',r:'Algarve',d:'11 dez 2026',t:'PDM de Albufeira suspenso em parte durante dois anos para a dessalinizadora',
+  x:'O Governo aprovou a suspensão parcial, por dois anos, de normas do PDM de Albufeira, só na área do Sistema de Dessalinização da Região do Algarve, com acompanhamento da APA, da CCDR Algarve e da câmara.',
+  m:'Não muda as regras para terrenos fora da área da dessalinizadora. Num terreno próximo, confirmamos a delimitação quando a resolução for publicada.',
+  src:[['Governo, comunicado do Conselho de Ministros de 11 dez 2026','https://portugal.gov.pt/gc25/governo/comunicados-do-conselho-de-ministros/comunicado-do-conselho-de-ministro-de-11-de-dezembro-de-2026']]},
+ {c:'PDM',r:'Algarve',d:'2 dez 2026',t:'Tavira reabre a revisão do PDM',
+  x:'A câmara aprovou a 21 de outubro reabrir o procedimento de revisão do PDM, com dez meses para concluir os trabalhos a partir de 1 de novembro. A participação preventiva decorreu de 19 de novembro a 11 de dezembro. Abrir a revisão não altera as regras que hoje se aplicam aos imóveis.',
+  m:'Para terrenos em Tavira e Cabanas, o PDM actual continua a mandar. Acompanhamos a proposta e avisamos quando abrir a discussão pública.',
+  src:[['Postal do Algarve, 2 dez 2026','https://postal.pt/algarve/tem-casa-em-tavira-camara-esta-a-rever-as-regras-do-concelho-e-os-moradores-podem-apresentar-sugestoes-ate-11-de-dezembro/']]},
+ {c:'Legislação',r:'Nacional',d:'30 jul 2026',t:'Alojamento local: suspensões de novos registos acabam no máximo a 31 de dezembro',
+  x:'O Decreto-Lei n.º 151/2026 deu até 31 de dezembro de 2026 aos municípios com mais de 1000 alojamentos locais para decidir sobre o regulamento municipal. Uma suspensão de novos registos pode ser prorrogada uma vez, mas nunca para além de 31 de dezembro de 2026. Os registos existentes não são afectados.',
+  m:'Vários concelhos do Algarve estão acima dos 1000 registos. Quem pensa em alojamento local deve confirmar o regulamento do concelho em janeiro antes de comprar ou adaptar o imóvel.',
+  src:[['idealista/news, 24 ago 2026','https://www.idealista.pt/news/imobiliario/habitacao/2026/08/24/77137-alojamento-local-o-que-pode-mudar-ate-ao-final-de-2026'],['Diário da República, DL 151/2026','https://files.diariodarepublica.pt/1s/2026/07/14600/0001000012.pdf']]},
+ {c:'Legislação',r:'Nacional',d:'29 jun 2026',t:'REN: acções de relevante interesse público passam a poder ser decididas pela CCDR',
+  x:'O Decreto-Lei n.º 129/2026 (6.ª alteração ao regime da REN) permite acções de relevante interesse público em áreas de REN, reconhecidas por despacho do Governo, que pode delegar a decisão no conselho directivo da CCDR. É preciso demonstrar, entre outros requisitos, que a acção não pode ser feita fora da REN.',
+  m:'Não abre a REN à habitação privada. Interessa sobretudo a equipamentos e infra-estruturas, como museus ou projectos públicos em que trabalhamos.',
+  src:[['CMS, nota sobre o DL 129/2026','https://cms.law/pt/prt/news-information/novas-alteracoes-ao-decreto-lei-n.o-15-2022-de-14-de-janeiro-e-ao-regime-juridico-da-reserva-ecologica-nacional-ren'],['Diário da República, DL 129/2026','https://files.diariodarepublica.pt/1s/2026/06/12300/0000700008.pdf']]},
  {c:'Legislação',r:'Nacional',d:'1 out 2026',t:'Novo RJUE em vigor: Simplex urbanístico 2.0 (Decreto-Lei n.º 108/2026)',
   x:'Desde 1 de outubro aplica-se a revisão do regime jurídico da urbanização e edificação. Passam a existir três formas de controlo prévio: licença, comunicação prévia e comunicação prévia com prazo. O alvará não regressa: cada operação recebe um título urbanístico, que junta as taxas pagas, o requerimento final e a declaração de conformidade.',
   m:'As consultas às entidades externas passam a ser pedidas por nós antes de entrar o processo, por isso o arranque fica mais exigente mas a câmara tem prazos curtos. A utilização deixa de precisar de autorização municipal: basta uma comunicação prévia com o termo de responsabilidade do director de obra.',
@@ -1940,7 +1968,7 @@ const LAW=[
  ['Ordenamento do território e solos',[
   ['Lei de Bases dos Solos, Ordenamento e Urbanismo','Lei n.º 31/2014',DR+'lei/2014-57377208'],
   ['Instrumentos de gestão territorial (RJIGT)','Decreto-Lei n.º 80/2015',DR+'decreto-lei/2015-105297982'],
-  ['REN · Reserva Ecológica Nacional','Decreto-Lei n.º 166/2008',DR+'decreto-lei/2008-34501775'],
+  ['REN · Reserva Ecológica Nacional','Decreto-Lei n.º 166/2008, alterado pelo DL 129/2026',DR+'decreto-lei/2008-34501775'],
   ['RAN · Reserva Agrícola Nacional','Decreto-Lei n.º 73/2009',DR+'decreto-lei/2009-34546775']]],
  ['Água, costa e natureza',[
   ['Lei da Água','Lei n.º 58/2005',DR+'lei/2005-34506275'],
@@ -1958,29 +1986,29 @@ const LAW=[
   ['Lei de Bases do Património Cultural','Lei n.º 107/2001',DR+'lei/2001-72871514'],
   ['Classificação de imóveis e zonas de protecção','Decreto-Lei n.º 309/2009',DR+'decreto-lei/2009-75525223'],
   ['Empreendimentos turísticos','Decreto-Lei n.º 39/2008',DR+'decreto-lei/2008-34454775'],
-  ['Alojamento local','Decreto-Lei n.º 128/2014',DR+'decreto-lei/2014-56917875']]],
+  ['Alojamento local','Decreto-Lei n.º 128/2014 · DL 151/2026: suspensões municipais até 31 dez 2026',DR+'decreto-lei/2014-56917875']]],
  ['Entidades',[
   ['CCDR Algarve','REN, PROT, pareceres regionais','https://www.ccdr-alg.pt/site/info/prot-algarve'],
   ['SNIT · Direcção-Geral do Território','Todos os planos em vigor, com as alterações','https://snit-sgt.dgterritorio.gov.pt/igt'],
   ['Ordem dos Arquitectos','Estatuto, regulamentos, apoio à prática','https://ordemdosarquitectos.org/backend/uploads/EOA_com_alteracoes_lei_12_2024_VF_f7584ad71d.pdf']]]
 ];
 const MUN=[
- ['Albufeira','https://www.cm-albufeira.pt/planos-municipais-de-ordenamento-do-territorio','Planos municipais','https://servicosonline.cm-albufeira.pt/GetRes.asp?docPop=Elementos-Instrutorios/GUOP_22_01_Lic-Operacao_loteamento_ou_alteracao.pdf','Elementos instrutórios (loteamento)','PDM em vigor; página actualizada a 27 mai 2026. Frente de Mar com novas regras de cheia (fev 2026).',1],
+ ['Albufeira','https://www.cm-albufeira.pt/planos-municipais-de-ordenamento-do-territorio','Planos municipais','https://servicosonline.cm-albufeira.pt/GetRes.asp?docPop=Elementos-Instrutorios/GUOP_22_01_Lic-Operacao_loteamento_ou_alteracao.pdf','Elementos instrutórios (loteamento)','PDM em vigor; página actualizada a 27 mai 2026. Frente de Mar com novas regras de cheia (fev 2026). Suspensão parcial por 2 anos na área da dessalinizadora (Conselho de Ministros, 11 dez 2026).',1],
  ['Alcoutim','https://cm-alcoutim.pt/areas-de-atuacao/planeamento-e-urbanismo/planeamento-e-ordenamento-do-territorio/plano-diretor-municipal','Plano Diretor Municipal','https://cm-alcoutim.pt/servicos/consultas-online/regulamentos/obras-e-urbanismo','Regulamentos de obras e urbanismo','Revisão do PDM em curso.',1],
  ['Aljezur','https://cm-aljezur.pt/pt/menu/121/plano-diretor-pdm.aspx','Plano Diretor (PDM)','https://cm-aljezur.pt/pt/menu/103/urbanismo.aspx','Urbanismo','6.ª alteração publicada a 30 mar 2026 (riscos de inundação).',0],
  ['Castro Marim','https://cm-castromarim.pt/site/documento/plano-diretor-municipal-pdm','Plano Diretor Municipal','https://cm-castromarim.pt/site/conteudo/urbanismo','Urbanismo','Regulamento com correcção material de 2021.',1],
  ['Faro','https://www.cm-faro.pt/pt/menu/1067/pdm.aspx','PDM','https://www.cm-faro.pt/pt/menu/373/urbanismo---obras-particulares.aspx','Gestão urbanística','PDM revisto: Aviso n.º 20948/2024/2, de 20 set 2024.',0],
  ['Lagoa','https://www.cm-lagoa.pt/investir/plano-diretor-municipal-pdm','Plano Diretor Municipal','https://www.cm-lagoa.pt/viver/ambiente-e-urbanismo/urbanismo-e-territorio/emissao-de-plantas-de-localizacao','Urbanismo e território','Novo PDM em vigor desde 27 ago 2021; página actualizada a 9 out 2026.',1],
  ['Lagos','https://www.cm-lagos.pt/site_content/80-urbanismo/496-planos-municipais-de-ordenamento-do-territorio-496','Planos municipais','https://www.cm-lagos.pt/balcao-virtual/documentos/regulamentos/download/2574/1692/104','Regulamento de urbanização e taxas','PDM em vigor desde 1 set 2015, com alterações.',1],
- ['Loulé','https://pdm.cm-loule.pt/menu/429/perguntas-frequentes.aspx','Portal do PDM','https://www.cm-loule.pt/pt/menu/1224/ao-nivel-do-ordenamento-do-territorio.aspx','Ordenamento do território','Revisão em curso; discussão pública ainda sem data.',0],
+ ['Loulé','https://pdm.cm-loule.pt/menu/429/perguntas-frequentes.aspx','Portal do PDM','https://www.cm-loule.pt/pt/menu/1224/ao-nivel-do-ordenamento-do-territorio.aspx','Ordenamento do território','Revisão em curso; discussão pública ainda sem data (câmara prevê retomar com os técnicos no início de 2027). Normas provisórias nos Matos da Picota: Regulamento n.º 653/2026.',0],
  ['Monchique','https://cm-monchique.pt/pt/menu/328/plano-diretor-municipal.aspx','Plano Diretor Municipal','https://www.cm-monchique.pt/pt/menu/365/obras-particulares.aspx','Obras particulares','',0],
  ['Olhão','https://www2.cm-olhao.pt/pt/municipio/documentos/category/93-plano-diretor-municipal','Documentos do PDM','https://cm-olhao.pt/menu/715/urbanismo','Urbanismo','',0],
  ['Portimão','https://cm-portimao.pt/menus/servicos/urbanismo/ordenamento-do-territorio/plano-diretor-municipal/1-revisao-do-pdm-em-curso','Plano Diretor Municipal','https://www.cm-portimao.pt/menus/servicos/urbanismo','Urbanismo','Revisão do PDM em curso.',1],
  ['São Brás de Alportel','https://www.cm-sbras.pt/pt/menu/301/plano-diretor-municipal---pdm.aspx','Plano Diretor Municipal','https://www.cm-sbras.pt/pt/menu/402/atendimento---divisao-urbanismo.aspx','Divisão de urbanismo','Revisão do PDM em preparação.',0],
- ['Silves','https://www.cm-silves.pt/pt/menu/504/pdm-de-silves-revisao.aspx','PDM de Silves','https://www.cm-silves.pt/pt/menu/333/obras-particulares.aspx','Obras particulares','PDM revisto em vigor desde 12 jan 2021.',0],
- ['Tavira','https://cm-tavira.pt/site/ordenamento-do-territorio/dinamica-dos-planos/','Dinâmica dos planos','https://cm-tavira.pt/site/wp-content/uploads/2021/05/Urbanizacao-e-edificacao.pdf','Regulamento de urbanização e edificação','Revisão do PDM em curso (Edital n.º 94/2026).',1],
+ ['Silves','https://www.cm-silves.pt/pt/menu/504/pdm-de-silves-revisao.aspx','PDM de Silves','https://www.cm-silves.pt/pt/menu/333/obras-particulares.aspx','Obras particulares','PDM revisto em vigor desde 12 jan 2021; nova revisão iniciada em fev 2026 (participação preventiva até 15 abr 2026).',0],
+ ['Tavira','https://cm-tavira.pt/site/ordenamento-do-territorio/dinamica-dos-planos/','Dinâmica dos planos','https://cm-tavira.pt/site/wp-content/uploads/2021/05/Urbanizacao-e-edificacao.pdf','Regulamento de urbanização e edificação','Revisão do PDM reaberta a 21 out 2026, 10 meses de trabalhos; participação preventiva até 11 dez 2026.',1],
  ['Vila do Bispo','https://snit-sgt.dgterritorio.gov.pt/igt','Consultar no SNIT','https://servicos.cm-viladobispo.pt/GetRes.asp?docPop=Mod.253_0+-+SGQ+-+Licen%C3%A7a+Administrativa-+Edifica%C3%A7%C3%A3o.pdf','Requerimento de licença de edificação','Não encontrei página própria do PDM no site da câmara.',0],
- ['Vila Real de Santo António','https://www.cm-vrsa.pt/pt/menu/1343/plano-diretor-municipal-em-vigor.aspx','PDM em vigor','https://www.cm-vrsa.pt/pt/menu/629/planos-municipais-de-ordenamento-do-territorio.aspx','Planos municipais','Novo PDM esteve em discussão pública até 9 nov.',0]
+ ['Vila Real de Santo António','https://www.cm-vrsa.pt/pt/menu/1343/plano-diretor-municipal-em-vigor.aspx','PDM em vigor','https://www.cm-vrsa.pt/pt/menu/629/planos-municipais-de-ordenamento-do-territorio.aspx','Planos municipais','Novo PDM esteve em discussão pública até 9 nov 2026; aguarda versão final e aprovação.',0]
 ];
 function renderLib(){
  const q=($('#bQ').value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -2823,7 +2851,7 @@ renderAll();renderAnalise();initReal();route();window.addEventListener('hashchan
 }
 
 /* Actualização automática da app instalada no iPhone: se o servidor tiver uma versão nova, recarrega. */
-const APPV='2026-12-06-pos3';
+const APPV='2026-12-17-lex';
 (function(){if(!/^https?:/.test(location.protocol))return;const k='a405_upd';fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&sessionStorage.getItem(k)!==m[1]){sessionStorage.setItem(k,m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})})();
 </script>
 </body>
